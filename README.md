@@ -32,6 +32,11 @@ projeto-perfume/
 
 ## Como Rodar Localmente
 
+### Jeito rápido (Windows)
+Dê um clique duplo em **`iniciar_projeto_perfume.bat`** na raiz do projeto. Ele sobe o backend, o frontend e abre `http://localhost:5173` automaticamente no navegador.
+
+### Passo a passo manual
+
 ### 1. Preparar os dados (já incluído em `data/processed/`)
 ```powershell
 python data/scripts/fetch_dataset.py
@@ -53,11 +58,11 @@ npm run dev
 ```
 Acesse `http://localhost:5173` no navegador.
 
-## Padrão de Commits
+## Padrão de Commits (em Português)
 
-Utilizamos **Conventional Commits** para manter o histórico claro:
-- `feat:` nova funcionalidade
+Utilizamos **Conventional Commits** com descrições em português do Brasil:
+- `feat:` nova funcionalidade (ex.: `feat: adiciona grafo interativo de conexões`)
 - `fix:` correção de bug
 - `docs:` criação ou atualização de documentação
 - `data:` scripts ou atualizações do pipeline de dados
-- `chore:` configurações, dependências e manutenção
+- `chore:` configurações, dependências e scripts auxiliares
