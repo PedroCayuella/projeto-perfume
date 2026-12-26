@@ -1,0 +1,101 @@
+"""API FastAPI do Projeto Perfume."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+
+from app.similarity import PerfumeEngine
+
+DATA_PATH = Path(__file__).resolve().parent.parent.parent / "data" / "processed" / "perfumes_clean.json"
+
+app = FastAPI(
+    title="Projeto Perfume API",
+    description="API de catálogo olfativo, tradutor de cheiro e motor de similaridade de perfumes.",
+    version="0.1.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+engine = PerfumeEngine(DATA_PATH)
+
+
+class ShelfRequest(BaseModel):
+    perfume_ids: list[str]
+    limit: int = 8
+
+
+@app.get("/health")
+def health() -> dict[str, Any]:
+    return {"status": "ok", "total_perfumes": len(engine.perfumes), "stats": engine.stats}
+
+
+@app.get("/filters")
+def get_filters() -> dict[str, Any]:
+    return {
+        "families": engine.families,
+        "characters": engine.characters,
+        "houses": engine.houses,
+        "seasons": ["Primavera", "Verão", "Outono", "Inverno"],
+    }
+
+
+@app.get("/perfumes")
+def list_perfumes(
+    q: str | None = Query(default=None, description="Busca por nome, marca, nota ou acorde"),
+    family: str | None = Query(default=None),
+    character: str | None = Query(default=None),
+    house: str | None = Query(default=None),
+    season: str | None = Query(default=None),
+    limit: int = Query(default=24, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
+) -> dict[str, Any]:
+    return engine.search(
+        q=q,
+        family=family,
+        character=character,
+        house=house,
+        season=season,
+        limit=limit,
+        offset=offset,
+    )
+
+
+@app.get("/perfumes/{perfume_id}")
+def get_perfume(perfume_id: str) -> dict[str, Any]:
+    perfume = engine.get_by_id(perfume_id)
+    if not perfume:
+        raise HTTPException(status_code=404, detail="Perfume não encontrado")
+    return perfume
+
+
+@app.get("/perfumes/{perfume_id}/similar")
+def get_similar_perfumes(
+    perfume_id: str,
+    limit: int = Query(default=8, ge=1, le=20),
+) -> dict[str, Any]:
+    perfume = engine.get_by_id(perfume_id)
+    if not perfume:
+        raise HTTPException(status_code=404, detail="Perfume não encontrado")
+    return {
+        "source": {"id": perfume["id"], "name": perfume["name"], "house": perfume["house"]},
+        "similar": engine.get_similar(perfume_id, limit=limit),
+    }
+
+
+@app.post("/recommendations/shelf")
+def recommend_for_shelf(payload: ShelfRequest) -> dict[str, Any]:
+    return {
+        "shelf_count": len(payload.perfume_ids),
+        "recommendations": engine.recommend_from_shelf(payload.perfume_ids, limit=payload.limit),
+    }
