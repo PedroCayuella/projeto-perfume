@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Node / Frontend
+node_modules/
+dist/
+build/
+.vite/
+*.local
+
+# Dados brutos grandes (versionar apenas scripts e amostras pequenas)
+data/raw/*.csv
+data/raw/*.parquet
+data/raw/*.zip
+
+# Ambiente / Segredos
+.env
+.env.*
+!.env.example
+
+# Sistema / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
