@@ -1,57 +1,14 @@
 import { Suspense, useEffect, useMemo, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { ContactShadows, Environment, Html, OrbitControls, RoundedBox } from '@react-three/drei';
-import * as THREE from 'three';
 import type { Perfume } from '../types';
-
-function createMiniLabelTexture(perfume: Perfume): THREE.CanvasTexture {
-  const canvas = document.createElement('canvas');
-  canvas.width = 256;
-  canvas.height = 320;
-  const ctx = canvas.getContext('2d')!;
-
-  ctx.fillStyle = '#f8f4ec';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  ctx.strokeStyle = '#27231f';
-  ctx.lineWidth = 3;
-  ctx.strokeRect(12, 12, canvas.width - 24, canvas.height - 24);
-
-  ctx.fillStyle = '#5c5346';
-  ctx.font = '600 13px Georgia, serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(perfume.house.toUpperCase().slice(0, 20), canvas.width / 2, 68);
-
-  ctx.fillStyle = perfume.visual.accent;
-  ctx.fillRect(canvas.width / 2 - 24, 82, 48, 2);
-
-  ctx.fillStyle = '#181512';
-  ctx.font = '700 22px Georgia, serif';
-  const words = perfume.name.split(' ');
-  const lines: string[] = [];
-  let cur = '';
-  for (const w of words) {
-    const test = cur ? `${cur} ${w}` : w;
-    if (ctx.measureText(test).width > 195 && cur) {
-      lines.push(cur);
-      cur = w;
-    } else {
-      cur = test;
-    }
-  }
-  if (cur) lines.push(cur);
-  const vis = lines.slice(0, 3);
-  const startY = 160 - ((vis.length - 1) * 28) / 2;
-  vis.forEach((line, i) => ctx.fillText(line, canvas.width / 2, startY + i * 28));
-
-  ctx.fillStyle = '#5c5346';
-  ctx.font = '600 11px system-ui, sans-serif';
-  ctx.fillText(perfume.concentration_short, canvas.width / 2, 275);
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
-}
+import {
+  BottleBody,
+  BottleCap,
+  createBottleLabelTexture,
+  resolveBottleArchetype,
+  resolveBottlePalette,
+} from './BottleGeometries';
 
 interface ShelfBottleProps {
   perfume: Perfume;
@@ -61,7 +18,18 @@ interface ShelfBottleProps {
 
 function ShelfBottle({ perfume, position, onSelect }: ShelfBottleProps) {
   const [hovered, setHovered] = useState(false);
-  const labelTex = useMemo(() => createMiniLabelTexture(perfume), [perfume]);
+  const archetype = useMemo(() => resolveBottleArchetype(perfume), [perfume]);
+  const palette = useMemo(() => resolveBottlePalette(perfume, archetype), [perfume, archetype]);
+  const labelTex = useMemo(
+    () =>
+      createBottleLabelTexture(
+        perfume,
+        palette.labelBg,
+        palette.labelText,
+        perfume.visual.accent
+      ),
+    [perfume, palette.labelBg, palette.labelText]
+  );
 
   useEffect(() => {
     document.body.style.cursor = hovered ? 'pointer' : 'auto';
@@ -73,20 +41,6 @@ function ShelfBottle({ perfume, position, onSelect }: ShelfBottleProps) {
   useEffect(() => {
     return () => labelTex.dispose();
   }, [labelTex]);
-
-  const { shape, liquid, metal } = perfume.visual;
-  const isCyl = shape === 'cylindrical';
-  const isRounded = shape === 'rounded';
-
-  const glassProps = {
-    color: '#ffffff',
-    transmission: 0.9,
-    transparent: true,
-    roughness: 0.06,
-    ior: 1.5,
-    thickness: 0.65,
-    clearcoat: 1,
-  };
 
   return (
     <group
@@ -102,65 +56,25 @@ function ShelfBottle({ perfume, position, onSelect }: ShelfBottleProps) {
       }}
       onPointerOut={() => setHovered(false)}
     >
-      {isCyl ? (
-        <>
-          <mesh castShadow receiveShadow>
-            <cylinderGeometry args={[0.9, 0.9, 2.3, 36]} />
-            <meshPhysicalMaterial {...glassProps} />
-          </mesh>
-          <mesh position={[0, -0.14, 0]}>
-            <cylinderGeometry args={[0.78, 0.78, 1.78, 32]} />
-            <meshPhysicalMaterial color={liquid} transmission={0.45} transparent opacity={0.92} roughness={0.1} />
-          </mesh>
-          <mesh position={[0, 0.02, 0]}>
-            <cylinderGeometry args={[0.91, 0.91, 1.32, 32, 1, true, -0.58, 1.16]} />
-            <meshStandardMaterial map={labelTex} roughness={0.65} />
-          </mesh>
-        </>
-      ) : (
-        <>
-          <RoundedBox
-            args={isRounded ? [1.82, 2.22, 1.02] : [1.72, 2.3, 0.95]}
-            radius={isRounded ? 0.32 : 0.14}
-            smoothness={6}
-            castShadow
-            receiveShadow
-          >
-            <meshPhysicalMaterial {...glassProps} />
-          </RoundedBox>
-          <RoundedBox
-            args={isRounded ? [1.54, 1.7, 0.78] : [1.48, 1.78, 0.72]}
-            radius={isRounded ? 0.22 : 0.08}
-            smoothness={4}
-            position={[0, -0.14, 0]}
-          >
-            <meshPhysicalMaterial color={liquid} transmission={0.45} transparent opacity={0.92} roughness={0.1} />
-          </RoundedBox>
-          <mesh position={[0, 0.02, isRounded ? 0.52 : 0.485]}>
-            <planeGeometry args={[1.15, 1.42]} />
-            <meshStandardMaterial map={labelTex} roughness={0.65} />
-          </mesh>
-        </>
-      )}
+      <BottleBody
+        archetype={archetype}
+        glassTint={palette.glassTint}
+        liquid={palette.liquid}
+        metal={palette.metal}
+        labelTexture={labelTex}
+      />
 
-      {/* Colarinho + Tampa */}
-      <mesh position={[0, 1.38, 0]} castShadow>
-        <cylinderGeometry args={[0.3, 0.31, 0.26, 24]} />
-        <meshStandardMaterial color={metal} metalness={0.92} roughness={0.2} />
+      {/* Colarinho + Tampa fiel */}
+      <mesh position={[0, 1.42, 0]} castShadow>
+        <cylinderGeometry args={[0.3, 0.31, 0.24, 24]} />
+        <meshStandardMaterial color={palette.metal} metalness={0.92} roughness={0.2} />
       </mesh>
-      {isCyl ? (
-        <mesh position={[0, 1.84, 0]} castShadow>
-          <cylinderGeometry args={[0.42, 0.42, 0.6, 28]} />
-          <meshStandardMaterial color={metal} metalness={0.86} roughness={0.22} />
-        </mesh>
-      ) : (
-        <RoundedBox args={[0.76, 0.6, 0.7]} radius={0.08} smoothness={4} position={[0, 1.84, 0]} castShadow>
-          <meshStandardMaterial color="#1b1918" metalness={0.5} roughness={0.28} />
-        </RoundedBox>
-      )}
+      <group position={[0, 1.88, 0]}>
+        <BottleCap archetype={archetype} metal={palette.metal} capColor={palette.capColor} />
+      </group>
 
       {hovered && (
-        <Html position={[0, 2.65, 0]} center distanceFactor={8}>
+        <Html position={[0, 2.7, 0]} center distanceFactor={8}>
           <div className="pointer-events-none whitespace-nowrap rounded-lg border border-amber-500/40 bg-zinc-950/95 px-3 py-1.5 text-center shadow-xl backdrop-blur">
             <p className="text-xs font-semibold text-white">{perfume.name}</p>
             <p className="text-[10px] text-amber-300">{perfume.house} • Clique para abrir</p>
