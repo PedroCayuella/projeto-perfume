@@ -10,6 +10,9 @@ export interface Perfume {
   name: string;
   house_id: string;
   house: string;
+  origin?: string;
+  is_brazilian?: boolean;
+  gender_pt?: string | null;
   year: number | null;
   perfumers: string[];
   concentration: string | null;

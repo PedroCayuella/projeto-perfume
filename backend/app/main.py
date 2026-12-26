@@ -57,6 +57,7 @@ def list_perfumes(
     character: str | None = Query(default=None),
     house: str | None = Query(default=None),
     season: str | None = Query(default=None),
+    only_brazilian: bool = Query(default=False, description="Filtrar apenas perfumes nacionais"),
     limit: int = Query(default=24, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
 ) -> dict[str, Any]:
@@ -66,6 +67,7 @@ def list_perfumes(
         character=character,
         house=house,
         season=season,
+        only_brazilian=only_brazilian,
         limit=limit,
         offset=offset,
     )

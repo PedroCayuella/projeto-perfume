@@ -18,6 +18,7 @@ export async function searchPerfumes(params: {
   q?: string;
   family?: string;
   season?: string;
+  only_brazilian?: boolean;
   limit?: number;
   offset?: number;
 }): Promise<{ total: number; items: Perfume[] }> {
@@ -25,6 +26,7 @@ export async function searchPerfumes(params: {
   if (params.q) qs.set('q', params.q);
   if (params.family) qs.set('family', params.family);
   if (params.season) qs.set('season', params.season);
+  if (params.only_brazilian) qs.set('only_brazilian', 'true');
   qs.set('limit', String(params.limit ?? 24));
   qs.set('offset', String(params.offset ?? 0));
   return fetchJson<{ total: number; items: Perfume[] }>(`${API_BASE}/perfumes?${qs.toString()}`);

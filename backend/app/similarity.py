@@ -70,10 +70,14 @@ class PerfumeEngine:
         character: str | None = None,
         house: str | None = None,
         season: str | None = None,
+        only_brazilian: bool = False,
         limit: int = 24,
         offset: int = 0,
     ) -> dict[str, Any]:
         results = self.perfumes
+
+        if only_brazilian:
+            results = [p for p in results if p.get("is_brazilian")]
 
         if q and q.strip():
             term = q.strip().lower()

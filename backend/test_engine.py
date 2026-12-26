@@ -30,6 +30,16 @@ def main() -> None:
     for r in recs:
         print(f"  {r['similarity']}% — {r['perfume']['name']} (puxado por {r['closest_in_shelf']['name']})")
 
+    br_total = engine.search(only_brazilian=True)["total"]
+    assert br_total >= 800, f"Esperava >= 800 nacionais, veio {br_total}"
+    malbecs = engine.search(q="Malbec", limit=5)["items"]
+    assert len(malbecs) > 0, "Nenhum Malbec encontrado"
+    m0 = malbecs[0]
+    print(f"\n=== Perfumes Nacionais ({br_total}) | {m0['name']} ({m0['house']}) ===")
+    for s in engine.get_similar(m0["id"], limit=5):
+        tag = "BR" if s["perfume"].get("is_brazilian") else "INT"
+        print(f"  [{tag}] {s['similarity']}% — {s['perfume']['name']} ({s['perfume']['house']}) | {s['reason']}")
+
 
 if __name__ == "__main__":
     main()

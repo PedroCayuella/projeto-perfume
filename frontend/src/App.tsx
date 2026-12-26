@@ -28,6 +28,7 @@ export default function App() {
   const [query, setQuery] = useState('');
   const [selectedFamily, setSelectedFamily] = useState('');
   const [selectedSeason, setSelectedSeason] = useState('');
+  const [onlyBrazilian, setOnlyBrazilian] = useState(false);
 
   const [perfumes, setPerfumes] = useState<Perfume[]>([]);
   const [total, setTotal] = useState(0);
@@ -64,6 +65,7 @@ export default function App() {
         q: query || undefined,
         family: selectedFamily || undefined,
         season: selectedSeason || undefined,
+        only_brazilian: onlyBrazilian || undefined,
         limit: 24,
       })
         .then((res) => {
@@ -83,7 +85,7 @@ export default function App() {
         .finally(() => setLoadingList(false));
     }, 220);
     return () => clearTimeout(timer);
-  }, [query, selectedFamily, selectedSeason]);
+  }, [query, selectedFamily, selectedSeason, onlyBrazilian]);
 
   useEffect(() => {
     if (!selected) return;
@@ -207,12 +209,22 @@ export default function App() {
                           {selected.name}
                         </h2>
                         <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+                          {selected.is_brazilian && (
+                            <span className="rounded-full bg-emerald-500/15 px-3 py-1 font-semibold text-emerald-300 ring-1 ring-emerald-500/30">
+                              🇧🇷 Nacional
+                            </span>
+                          )}
                           <span className="rounded-full bg-zinc-800 px-3 py-1 font-medium text-zinc-200">
                             {selected.family_pt}
                           </span>
                           {selected.secondary_family_pt && (
                             <span className="rounded-full bg-zinc-800/70 px-3 py-1 text-zinc-300">
                               + {selected.secondary_family_pt}
+                            </span>
+                          )}
+                          {selected.gender_pt && (
+                            <span className="rounded-full bg-zinc-800/70 px-3 py-1 text-zinc-300">
+                              {selected.gender_pt}
                             </span>
                           )}
                           {selected.year && (
@@ -396,10 +408,21 @@ export default function App() {
                     type="text"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Buscar por perfume, marca, nota (ex: Vanilla, Bergamot) ou acorde..."
+                    placeholder="Buscar por perfume (ex: Malbec, Kaiak, Libre), marca (Boticário, Natura) ou nota..."
                     className="w-full rounded-xl border border-zinc-800 bg-zinc-900 py-2.5 pl-10 pr-4 text-sm text-zinc-100 placeholder-zinc-500 focus:border-amber-500/60 focus:outline-none"
                   />
                 </div>
+
+                <button
+                  onClick={() => setOnlyBrazilian((v) => !v)}
+                  className={`flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition ${
+                    onlyBrazilian
+                      ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-300'
+                      : 'border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-700'
+                  }`}
+                >
+                  🇧🇷 Só Nacionais
+                </button>
 
                 <select
                   value={selectedFamily}
@@ -432,12 +455,13 @@ export default function App() {
                 <span>
                   Mostrando {perfumes.length} de {total} perfumes encontrados
                 </span>
-                {(query || selectedFamily || selectedSeason) && (
+                {(query || selectedFamily || selectedSeason || onlyBrazilian) && (
                   <button
                     onClick={() => {
                       setQuery('');
                       setSelectedFamily('');
                       setSelectedSeason('');
+                      setOnlyBrazilian(false);
                     }}
                     className="text-amber-400 hover:underline"
                   >
@@ -495,6 +519,11 @@ export default function App() {
                         </div>
 
                         <div className="mt-3 flex flex-wrap gap-1.5">
+                          {p.is_brazilian && (
+                            <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-[11px] font-medium text-emerald-300">
+                              🇧🇷 BR
+                            </span>
+                          )}
                           <span className="rounded bg-zinc-800 px-2 py-0.5 text-[11px] text-zinc-300">
                             {p.family_pt}
                           </span>
