@@ -10,37 +10,38 @@ Este documento organiza o desenvolvimento em **fases incrementais**. A regra do 
 - [x] Inicializar repositório Git local e conectar ao GitHub (`PedroCayuella/projeto-perfume`)
 - [x] Primeiro commit estruturado (`chore: initial project structure and docs`)
 
-## Fase 1 — Pipeline de Dados e Motor de Similaridade (`data/` + `backend/`)
-- [ ] Baixar e inspecionar dataset aberto de perfumes (FragDB / Fragrantica / Scento)
-- [ ] Limpar e normalizar notas (topo, coração, fundo), acordes principais, marca e imagem
-- [ ] Gerar matriz de similaridade (TF-IDF + pesos por camada da pirâmide + similaridade de cosseno)
-- [ ] Criar API inicial em **FastAPI** com endpoints:
-  - `GET /perfumes` (busca e filtros por nome, marca, nota, acorde)
+## Fase 1 — Pipeline de Dados e Motor de Similaridade (`data/` + `backend/`) *(Concluída)*
+- [x] Baixar e inspecionar dataset aberto de perfumes (Scento CC BY 4.0 — 1.479 perfumes)
+- [x] Auditar qualidade, limpar e normalizar notas (com fallback seguro para 91 perfumes sem pirâmide), concentrações, traduções PT-BR e atributos visuais 3D (`data/scripts/clean_dataset.py`)
+- [x] Gerar motor de similaridade (TF-IDF ponderado por camada da pirâmide + similaridade de cosseno em `backend/app/similarity.py`)
+- [x] Criar API inicial em **FastAPI** com endpoints:
+  - `GET /perfumes` (busca e filtros por nome, marca, nota, acorde, família e estação)
   - `GET /perfumes/{id}` (detalhes + tradução do perfil olfativo)
   - `GET /perfumes/{id}/similar` (top perfumes parecidos + explicação das notas em comum)
-- [ ] Documentar schema de dados e endpoints da API
+  - `POST /recommendations/shelf` (recomendações personalizadas para a prateleira)
+- [x] Documentar schema de dados e endpoints da API
 
-## Fase 2 — Site Base + Catálogo + Tradutor de Cheiro (`frontend/`)
-- [ ] Inicializar app web com **React + Vite + TypeScript + Tailwind CSS**
-- [ ] Tela inicial com catálogo, busca instantânea e filtros por família/acorde
-- [ ] Página de detalhe do perfume com:
+## Fase 2 — Site Base + Catálogo + Tradutor de Cheiro (`frontend/`) *(Concluída)*
+- [x] Inicializar app web com **React + Vite + TypeScript + Tailwind CSS**
+- [x] Tela inicial com catálogo, busca instantânea e filtros por família/estação
+- [x] Painel de detalhe do perfume com:
   - Pirâmide olfativa visual (Topo → Coração → Fundo)
-  - Barras de acordes e resumo simples do perfil do cheiro
-  - Seção **"Perfumes Parecidos"** com percentual de afinidade e notas em comum
+  - Tags de acordes e resumo simples do perfil do cheiro
+  - Seção **"Laços Olfativos — Perfumes Parecidos"** com percentual de afinidade e notas em comum
 
-## Fase 3 — Experiência 3D Giratória (`Three.js` / `React Three Fiber`)
-- [ ] Integrar `@react-three/fiber` e `@react-three/drei`
-- [ ] Criar componente `<PerfumeBottle3D />` interativo (rotação com mouse, zoom suave, iluminação de estúdio)
-- [ ] Parametrizar o frasco conforme o perfume:
-  - Cor do líquido baseada no acorde dominante (ex.: cítrico = amarelo/verde claro, âmbar/doce = dourado/âmbar, aquático = azul translúcido, amadeirado = bronze escuro)
-  - Rótulo dinâmico com nome e marca do perfume
-  - Variações de silhueta de frasco (clássico retangular, cilíndrico, minimalista)
-- [ ] Permitir alternar entre **Modelo 3D** e **Foto real** (quando disponível no catálogo)
+## Fase 3 — Experiência 3D Giratória (`Three.js` / `React Three Fiber`) *(Concluída)*
+- [x] Integrar `@react-three/fiber` e `@react-three/drei`
+- [x] Criar componente `<PerfumeBottle3D />` interativo (rotação 360° com mouse, zoom suave, vidro físico `MeshPhysicalMaterial`, iluminação de estúdio HDRI)
+- [x] Parametrizar o frasco conforme o perfume:
+  - Cor do líquido baseada na família olfativa
+  - Rótulo dinâmico em alta resolução com nome, marca, família e concentração
+  - 3 silhuetas de frasco (retangular, cilíndrico e arredondado) + canudo interno + válvula metálica
+- [ ] Permitir alternar entre **Modelo 3D** e **Foto real** (quando adicionarmos fotos ao catálogo)
 
-## Fase 4 — Grafo de Conexões + Prateleira Pessoal + Recomendações
-- [ ] Visualização interativa de **grafo de conexões** ("mapa de laços" entre perfumes)
-- [ ] Funcionalidade **"Minha Prateleira"** (salvar perfumes que você possui ou favoritou)
-- [ ] Recomendações personalizadas combinando os vetores de todos os perfumes da sua prateleira
+## Fase 4 — Grafo de Conexões + Prateleira Pessoal + Recomendações *(Em andamento)*
+- [ ] Visualização interativa de **grafo de conexões** ("mapa de laços" visual em rede entre perfumes)
+- [x] Funcionalidade **"Minha Prateleira"** (salvar perfumes que você possui ou favoritou)
+- [x] Recomendações personalizadas combinando os vetores de todos os perfumes da sua prateleira
 
 ## Fase 5 — Vitrine de Promoções e Evolução
 - [ ] Modelar módulo de **Promoções / Ofertas** (comparação de lojas, histórico de preço ou alertas para perfumes desejados)

@@ -30,6 +30,29 @@ projeto-perfume/
 - [Pipeline e Roadmap](docs/PIPELINE.md)
 - [Arquitetura Técnica](docs/ARQUITETURA.md)
 
+## Como Rodar Localmente
+
+### 1. Preparar os dados (já incluído em `data/processed/`)
+```powershell
+python data/scripts/fetch_dataset.py
+python data/scripts/clean_dataset.py
+```
+
+### 2. Subir o Backend (FastAPI — porta `8000`)
+```powershell
+python -m venv .venv
+.\.venv\Scripts\pip install -r backend/requirements.txt
+.\.venv\Scripts\uvicorn app.main:app --app-dir backend --reload --port 8000
+```
+
+### 3. Subir o Frontend (React + Three.js — porta `5173`)
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+Acesse `http://localhost:5173` no navegador.
+
 ## Padrão de Commits
 
 Utilizamos **Conventional Commits** para manter o histórico claro:

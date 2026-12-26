@@ -1,0 +1,56 @@
+export interface PerfumeVisual {
+  liquid: string;
+  accent: string;
+  metal: string;
+  shape: 'rectangular' | 'cylindrical' | 'rounded';
+}
+
+export interface Perfume {
+  id: string;
+  name: string;
+  house_id: string;
+  house: string;
+  year: number | null;
+  perfumers: string[];
+  concentration: string | null;
+  concentration_short: string;
+  concentration_label: string;
+  family: string;
+  family_pt: string;
+  secondary_family: string | null;
+  secondary_family_pt: string | null;
+  character: string[];
+  character_pt: string[];
+  seasons: string[];
+  seasons_pt: string[];
+  times_of_day: string[];
+  times_of_day_pt: string[];
+  has_pyramid: boolean;
+  top_notes: string[];
+  heart_notes: string[];
+  base_notes: string[];
+  notes: string[];
+  description: string;
+  popularity_rank: number | null;
+  url: string;
+  visual: PerfumeVisual;
+}
+
+export interface SimilarMatch {
+  perfume: Perfume;
+  similarity: number;
+  shared_notes: string[];
+  shared_characters: string[];
+  reason: string;
+  closest_in_shelf?: {
+    id: string;
+    name: string;
+  };
+}
+
+export interface FiltersResponse {
+  families: string[];
+  characters: string[];
+  houses: string[];
+  seasons: string[];
+}
