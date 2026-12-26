@@ -7,11 +7,15 @@ from typing import Any
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from app.similarity import PerfumeEngine
 
-DATA_PATH = Path(__file__).resolve().parent.parent.parent / "data" / "processed" / "perfumes_clean.json"
+DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
+DATA_PATH = DATA_DIR / "processed" / "perfumes_clean.json"
+IMAGES_DIR = DATA_DIR / "images"
+IMAGES_DIR.mkdir(parents=True, exist_ok=True)
 
 app = FastAPI(
     title="Projeto Perfume API",
@@ -26,6 +30,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.mount("/images", StaticFiles(directory=str(IMAGES_DIR)), name="images")
 
 engine = PerfumeEngine(DATA_PATH)
 

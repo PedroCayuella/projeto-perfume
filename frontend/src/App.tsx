@@ -32,6 +32,28 @@ function formatBRL(value?: number) {
   });
 }
 
+function PerfumeThumb({ perfume, size = 'md' }: { perfume: Perfume; size?: 'sm' | 'md' }) {
+  const cls = size === 'sm' ? 'h-9 w-9' : 'h-11 w-11';
+  if (perfume.image_url) {
+    return (
+      <div className={`${cls} shrink-0 overflow-hidden rounded-xl border border-white/10 bg-white p-0.5`}>
+        <img
+          src={perfume.image_url}
+          alt={perfume.name}
+          loading="lazy"
+          className="h-full w-full object-contain"
+        />
+      </div>
+    );
+  }
+  return (
+    <span
+      className={`${cls} shrink-0 rounded-xl border border-white/10 shadow-inner`}
+      style={{ backgroundColor: perfume.visual.liquid }}
+    />
+  );
+}
+
 export default function App() {
   const [tab, setTab] = useState<'explore' | 'compare' | 'shelf'>('explore');
   const [filters, setFilters] = useState<FiltersResponse | null>(null);
@@ -421,10 +443,7 @@ export default function App() {
                         <div>
                           <div className="flex items-start justify-between gap-2">
                             <div className="flex items-center gap-3 min-w-0">
-                              <span
-                                className="h-9 w-9 shrink-0 rounded-xl border border-white/10 shadow-inner"
-                                style={{ backgroundColor: item.perfume.visual.liquid }}
-                              />
+                              <PerfumeThumb perfume={item.perfume} size="sm" />
                               <div className="min-w-0">
                                 <p className="truncate font-serif text-lg font-medium text-[#f8f3eb] group-hover:text-[#e5ca9d]">
                                   {item.perfume.name}
@@ -596,10 +615,7 @@ export default function App() {
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex items-center gap-3 min-w-0">
-                            <span
-                              className="h-10 w-10 shrink-0 rounded-xl border border-white/10"
-                              style={{ backgroundColor: p.visual.liquid }}
-                            />
+                            <PerfumeThumb perfume={p} size="md" />
                             <div className="min-w-0">
                               <p className="truncate font-serif text-lg font-medium text-[#f8f3eb] group-hover:text-[#e5ca9d]">
                                 {p.name}

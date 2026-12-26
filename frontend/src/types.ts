@@ -40,6 +40,7 @@ export interface Perfume {
   description: string;
   popularity_rank: number | null;
   url: string;
+  image_url?: string | null;
   price_avg_brl?: number;
   price_min_brl?: number;
   price_max_brl?: number;

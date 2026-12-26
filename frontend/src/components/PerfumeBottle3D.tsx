@@ -17,6 +17,7 @@ import {
   resolveBottleArchetype,
   resolveBottlePalette,
 } from './BottleGeometries';
+import { RealBottlePhoto3D } from './RealBottlePhoto3D';
 import { SprayMist } from './SprayMist';
 
 type StudioMood = 'studio' | 'golden' | 'night';
@@ -125,6 +126,7 @@ interface BottleStageProps {
   capOpen: boolean;
   sprayCount: number;
   showOrbitNotes: boolean;
+  viewMode: 'photo' | 'sculpture';
   onTriggerSpray: () => void;
 }
 
@@ -134,6 +136,7 @@ function BottleStage({
   capOpen,
   sprayCount,
   showOrbitNotes,
+  viewMode,
   onTriggerSpray,
 }: BottleStageProps) {
   const groupRef = useRef<THREE.Group>(null);
@@ -171,12 +174,17 @@ function BottleStage({
     if (groupRef.current) {
       if (alignTimer.current > 0) {
         alignTimer.current = Math.max(0, alignTimer.current - delta);
-        // Alinha suavemente para ângulo 3/4 (-0.42 rad) onde o spray cruza a tela lindamente
-        const targetRot = -0.42;
+        // No modo Escultura 3D alinha em perfil 3/4 (+0.95 rad); no modo Foto Real mantém frente-diagonal (+0.22 rad)
+        const targetRot = viewMode === 'photo' ? 0.22 : 0.95;
         const currentY = groupRef.current.rotation.y % (Math.PI * 2);
-        groupRef.current.rotation.y = THREE.MathUtils.lerp(currentY, targetRot, delta * 7);
+        groupRef.current.rotation.y = THREE.MathUtils.lerp(currentY, targetRot, delta * 8);
       } else if (autoRotate) {
-        groupRef.current.rotation.y += delta * 0.34;
+        if (viewMode === 'photo') {
+          // Balanço suave de vitrine (sem virar de costas a foto 2D)
+          groupRef.current.rotation.y = Math.sin(performance.now() * 0.0007) * 0.34;
+        } else {
+          groupRef.current.rotation.y += delta * 0.34;
+        }
       }
     }
 
@@ -204,66 +212,72 @@ function BottleStage({
     <group>
       <Float speed={1.1} rotationIntensity={0.03} floatIntensity={0.12}>
         <group ref={groupRef} position={[0, -0.38, 0]}>
-          {/* Corpo fiel ao arquétipo do perfume */}
-          <BottleBody
-            archetype={archetype}
-            glassTint={palette.glassTint}
-            liquid={palette.liquid}
-            metal={palette.metal}
-            labelTexture={labelTexture}
-          />
+          {viewMode === 'photo' && perfume.image_url ? (
+            <RealBottlePhoto3D imageUrl={perfume.image_url} onTriggerSpray={onTriggerSpray} />
+          ) : (
+            <>
+              {/* Corpo fiel ao arquétipo do perfume */}
+              <BottleBody
+                archetype={archetype}
+                glassTint={palette.glassTint}
+                liquid={palette.liquid}
+                metal={palette.metal}
+                labelTexture={labelTexture}
+              />
 
-          {/* Canudo interno translúcido */}
-          <mesh position={[0, 0.14, 0]}>
-            <cylinderGeometry args={[0.028, 0.028, 2.2, 16]} />
-            <meshPhysicalMaterial
-              color="#ffffff"
-              transmission={0.78}
-              transparent
-              opacity={0.5}
-              roughness={0.12}
-            />
-          </mesh>
+              {/* Canudo interno translúcido */}
+              <mesh position={[0, 0.14, 0]}>
+                <cylinderGeometry args={[0.028, 0.028, 2.2, 16]} />
+                <meshPhysicalMaterial
+                  color="#ffffff"
+                  transmission={0.78}
+                  transparent
+                  opacity={0.5}
+                  roughness={0.12}
+                />
+              </mesh>
 
-          {/* Colarinho metálico */}
-          <mesh position={[0, 1.44, 0]} castShadow>
-            <cylinderGeometry args={[0.31, 0.32, 0.22, 36]} />
-            <meshStandardMaterial color={palette.metal} metalness={0.95} roughness={0.15} />
-          </mesh>
+              {/* Colarinho metálico */}
+              <mesh position={[0, 1.44, 0]} castShadow>
+                <cylinderGeometry args={[0.31, 0.32, 0.22, 36]} />
+                <meshStandardMaterial color={palette.metal} metalness={0.95} roughness={0.15} />
+              </mesh>
 
-          {/* Válvula clicável para borrifar */}
-          <mesh
-            ref={nozzleRef}
-            position={[0, 1.62, 0]}
-            castShadow
-            onClick={(e) => {
-              e.stopPropagation();
-              onTriggerSpray();
-            }}
-          >
-            <cylinderGeometry args={[0.21, 0.21, 0.2, 36]} />
-            <meshStandardMaterial color={palette.metal} metalness={0.94} roughness={0.18} />
-          </mesh>
+              {/* Válvula clicável para borrifar */}
+              <mesh
+                ref={nozzleRef}
+                position={[0, 1.62, 0]}
+                castShadow
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onTriggerSpray();
+                }}
+              >
+                <cylinderGeometry args={[0.21, 0.21, 0.2, 36]} />
+                <meshStandardMaterial color={palette.metal} metalness={0.94} roughness={0.18} />
+              </mesh>
 
-          {/* Orifício do bico atomizador */}
-          <mesh position={[0, 1.65, 0.212]} rotation={[Math.PI / 2, 0, 0]}>
-            <cylinderGeometry args={[0.035, 0.035, 0.02, 16]} />
-            <meshStandardMaterial color="#121212" roughness={0.35} />
-          </mesh>
+              {/* Orifício do bico atomizador */}
+              <mesh position={[0, 1.65, 0.212]} rotation={[Math.PI / 2, 0, 0]}>
+                <cylinderGeometry args={[0.035, 0.035, 0.02, 16]} />
+                <meshStandardMaterial color="#121212" roughness={0.35} />
+              </mesh>
 
-          {/* Tampa fiel ao arquétipo (animada) */}
-          <group
-            ref={capRef}
-            position={[0, 1.94, 0]}
-            onClick={(e) => {
-              e.stopPropagation();
-              onTriggerSpray();
-            }}
-          >
-            <BottleCap archetype={archetype} metal={palette.metal} capColor={palette.capColor} />
-          </group>
+              {/* Tampa fiel ao arquétipo (animada) */}
+              <group
+                ref={capRef}
+                position={[0, 1.94, 0]}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onTriggerSpray();
+                }}
+              >
+                <BottleCap archetype={archetype} metal={palette.metal} capColor={palette.capColor} />
+              </group>
+            </>
+          )}
 
-          {/* Sistema real de borrifada volumétrica (520 micro-gotículas + 45 nuvens de vapor) */}
+          {/* Sistema real de borrifada volumétrica (600 micro-gotículas + 65 nuvens de vapor) */}
           <SprayMist sprayCount={sprayCount} color={perfume.visual.accent} />
         </group>
       </Float>
@@ -286,13 +300,17 @@ export function PerfumeBottle3D({ perfume, autoRotate }: PerfumeBottle3DProps) {
   const [floatingNotes, setFloatingNotes] = useState<string[]>([]);
   const [mood, setMood] = useState<StudioMood>('studio');
   const [showOrbitNotes, setShowOrbitNotes] = useState(false);
+  const [viewMode, setViewMode] = useState<'photo' | 'sculpture'>(
+    perfume.image_url ? 'photo' : 'sculpture'
+  );
 
   const archetype = useMemo(() => resolveBottleArchetype(perfume), [perfume]);
 
   useEffect(() => {
     setCapOpen(false);
     setFloatingNotes([]);
-  }, [perfume.id]);
+    setViewMode(perfume.image_url ? 'photo' : 'sculpture');
+  }, [perfume.id, perfume.image_url]);
 
   const handleSpray = () => {
     setCapOpen(true);
@@ -333,11 +351,36 @@ export function PerfumeBottle3D({ perfume, autoRotate }: PerfumeBottle3DProps) {
         </p>
       </div>
 
-      {/* Controles superiores: arquétipo + seletor de iluminação de estúdio */}
+      {/* Controles superiores: Foto Real vs Escultura 3D + seletor de iluminação */}
       <div className="absolute inset-x-4 top-3.5 z-10 flex flex-wrap items-center justify-between gap-2">
-        <span className="rounded-full border border-white/10 bg-black/60 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-[#c8a97e] backdrop-blur-md">
-          {ARCHETYPE_LABEL[archetype]}
-        </span>
+        {perfume.image_url ? (
+          <div className="flex items-center gap-1 rounded-full border border-white/10 bg-black/65 p-0.5 backdrop-blur-md">
+            <button
+              onClick={() => setViewMode('photo')}
+              className={`rounded-full px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider transition ${
+                viewMode === 'photo'
+                  ? 'bg-[#c8a97e] text-black'
+                  : 'text-stone-400 hover:text-stone-200'
+              }`}
+            >
+              Foto Real 3D
+            </button>
+            <button
+              onClick={() => setViewMode('sculpture')}
+              className={`rounded-full px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider transition ${
+                viewMode === 'sculpture'
+                  ? 'bg-[#c8a97e] text-black'
+                  : 'text-stone-400 hover:text-stone-200'
+              }`}
+            >
+              Escultura 3D
+            </button>
+          </div>
+        ) : (
+          <span className="rounded-full border border-white/10 bg-black/60 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-[#c8a97e] backdrop-blur-md">
+            {ARCHETYPE_LABEL[archetype]}
+          </span>
+        )}
 
         <div className="flex items-center gap-1 rounded-full border border-white/10 bg-black/65 p-0.5 backdrop-blur-md">
           {(
@@ -414,6 +457,7 @@ export function PerfumeBottle3D({ perfume, autoRotate }: PerfumeBottle3DProps) {
             capOpen={capOpen}
             sprayCount={sprayCount}
             showOrbitNotes={showOrbitNotes}
+            viewMode={viewMode}
             onTriggerSpray={handleSpray}
           />
 
@@ -460,12 +504,14 @@ export function PerfumeBottle3D({ perfume, autoRotate }: PerfumeBottle3DProps) {
         </button>
 
         <div className="flex items-center gap-2">
-          <button
-            onClick={() => setCapOpen((v) => !v)}
-            className="rounded-full border border-white/15 bg-black/70 px-3.5 py-1.5 text-xs font-medium text-stone-200 backdrop-blur-md transition hover:border-white/35 hover:text-white"
-          >
-            {capOpen ? 'Fechar tampa' : 'Abrir tampa'}
-          </button>
+          {viewMode === 'sculpture' && (
+            <button
+              onClick={() => setCapOpen((v) => !v)}
+              className="rounded-full border border-white/15 bg-black/70 px-3.5 py-1.5 text-xs font-medium text-stone-200 backdrop-blur-md transition hover:border-white/35 hover:text-white"
+            >
+              {capOpen ? 'Fechar tampa' : 'Abrir tampa'}
+            </button>
+          )}
           <button
             onClick={handleSpray}
             className="rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide text-black shadow-lg transition hover:brightness-110 active:scale-95"

@@ -215,10 +215,20 @@ export function CompareView({ initialA, initialB, onInspectPerfume }: CompareVie
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3.5">
-                      <span
-                        className="h-12 w-12 shrink-0 rounded-2xl border border-white/15 shadow-inner"
-                        style={{ backgroundColor: p.visual.liquid }}
-                      />
+                      {p.image_url ? (
+                        <div className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-white p-1">
+                          <img
+                            src={p.image_url}
+                            alt={p.name}
+                            className="h-full w-full object-contain"
+                          />
+                        </div>
+                      ) : (
+                        <span
+                          className="h-12 w-12 shrink-0 rounded-2xl border border-white/15 shadow-inner"
+                          style={{ backgroundColor: p.visual.liquid }}
+                        />
+                      )}
                       <div>
                         <p className="text-[11px] uppercase tracking-[0.18em] text-[#c8a97e]">
                           {p.house} {p.is_brazilian ? '• 🇧🇷 Nacional' : ''}
