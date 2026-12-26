@@ -40,7 +40,23 @@ export interface Perfume {
   description: string;
   popularity_rank: number | null;
   url: string;
+  price_avg_brl?: number;
+  price_min_brl?: number;
+  price_max_brl?: number;
+  price_tier?: string;
   visual: PerfumeVisual;
+}
+
+export interface CompareResponse {
+  a: Perfume;
+  b: Perfume;
+  similarity: number;
+  shared_notes: string[];
+  only_a_notes: string[];
+  only_b_notes: string[];
+  shared_characters: string[];
+  price_diff_brl: number;
+  cheaper_name: string | null;
 }
 
 export interface SimilarMatch {
@@ -60,4 +76,5 @@ export interface FiltersResponse {
   characters: string[];
   houses: string[];
   seasons: string[];
+  times_of_day?: string[];
 }

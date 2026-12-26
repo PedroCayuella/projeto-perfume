@@ -1,15 +1,13 @@
 import { useEffect, useState } from 'react';
 import {
+  ArrowLeftRight,
   Bookmark,
   BookmarkCheck,
-  Compass,
-  Droplets,
-  Flame,
+  Moon,
   RotateCw,
   Search,
-  Sparkles,
   Sun,
-  Tag,
+  Sunset,
 } from 'lucide-react';
 import {
   getFilters,
@@ -18,18 +16,29 @@ import {
   getSimilarPerfumes,
   searchPerfumes,
 } from './api';
+import { CompareView } from './components/CompareView';
 import { PerfumeBottle3D } from './components/PerfumeBottle3D';
 import { Shelf3D } from './components/Shelf3D';
 import type { FiltersResponse, Perfume, SimilarMatch } from './types';
 
 const SHELF_STORAGE_KEY = 'projeto-perfume:shelf-v1';
 
+function formatBRL(value?: number) {
+  if (!value) return '—';
+  return value.toLocaleString('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+    maximumFractionDigits: 0,
+  });
+}
+
 export default function App() {
-  const [tab, setTab] = useState<'explore' | 'shelf'>('explore');
+  const [tab, setTab] = useState<'explore' | 'compare' | 'shelf'>('explore');
   const [filters, setFilters] = useState<FiltersResponse | null>(null);
   const [query, setQuery] = useState('');
   const [selectedFamily, setSelectedFamily] = useState('');
   const [selectedSeason, setSelectedSeason] = useState('');
+  const [selectedTime, setSelectedTime] = useState('');
   const [onlyBrazilian, setOnlyBrazilian] = useState(false);
 
   const [perfumes, setPerfumes] = useState<Perfume[]>([]);
@@ -40,6 +49,9 @@ export default function App() {
   const [similar, setSimilar] = useState<SimilarMatch[]>([]);
   const [loadingSimilar, setLoadingSimilar] = useState(false);
   const [autoRotate, setAutoRotate] = useState(true);
+
+  const [compareA, setCompareA] = useState<Perfume | null>(null);
+  const [compareB, setCompareB] = useState<Perfume | null>(null);
 
   const [shelfIds, setShelfIds] = useState<string[]>(() => {
     try {
@@ -67,6 +79,7 @@ export default function App() {
         q: query || undefined,
         family: selectedFamily || undefined,
         season: selectedSeason || undefined,
+        time_of_day: selectedTime || undefined,
         only_brazilian: onlyBrazilian || undefined,
         limit: 24,
       })
@@ -76,6 +89,10 @@ export default function App() {
           setError(null);
           if (!selected && res.items.length > 0) {
             setSelected(res.items[0]);
+            setCompareA(res.items[0]);
+          }
+          if (!compareB && res.items.length > 1) {
+            setCompareB(res.items[1]);
           }
           setShelfPerfumes((prev) => {
             const next = { ...prev };
@@ -85,9 +102,9 @@ export default function App() {
         })
         .catch(() => setError('Erro ao carregar catálogo. Verifique se o backend está rodando.'))
         .finally(() => setLoadingList(false));
-    }, 220);
+    }, 200);
     return () => clearTimeout(timer);
-  }, [query, selectedFamily, selectedSeason, onlyBrazilian]);
+  }, [query, selectedFamily, selectedSeason, selectedTime, onlyBrazilian]);
 
   useEffect(() => {
     if (!selected) return;
@@ -104,7 +121,6 @@ export default function App() {
       setShelfRecs([]);
       return;
     }
-    // Garantir que todos os perfumes salvos na prateleira tenham dados completos (mesmo após F5)
     const missing = shelfIds.filter((id) => !shelfPerfumes[id]);
     if (missing.length > 0) {
       getPerfumesBatch(missing)
@@ -133,162 +149,145 @@ export default function App() {
 
   const isInShelf = (id: string) => shelfIds.includes(id);
 
-  return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100">
-      {/* Header */}
-      <header className="sticky top-0 z-30 border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-amber-700 text-zinc-950 shadow-lg shadow-amber-500/20">
-              <Sparkles className="h-5 w-5" />
-            </div>
-            <div>
-              <h1 className="text-base font-semibold tracking-tight text-zinc-50">
-                Projeto Perfume
-              </h1>
-              <p className="text-xs text-zinc-400">
-                Tradutor Olfativo • Conexões • Estúdio 3D
-              </p>
-            </div>
-          </div>
+  const openCompareWith = (a: Perfume, b?: Perfume) => {
+    setCompareA(a);
+    if (b) setCompareB(b);
+    else if (similar.length > 0) setCompareB(similar[0].perfume);
+    setTab('compare');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
-          <nav className="flex items-center gap-2">
-            <button
-              onClick={() => setTab('explore')}
-              className={`flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium transition ${
-                tab === 'explore'
-                  ? 'bg-amber-500/15 text-amber-300 ring-1 ring-amber-500/40'
-                  : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200'
-              }`}
-            >
-              <Compass className="h-4 w-4" />
-              Explorar ({total || 1479})
-            </button>
-            <button
-              onClick={() => setTab('shelf')}
-              className={`flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium transition ${
-                tab === 'shelf'
-                  ? 'bg-amber-500/15 text-amber-300 ring-1 ring-amber-500/40'
-                  : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200'
-              }`}
-            >
-              <Bookmark className="h-4 w-4" />
-              Minha Prateleira ({shelfIds.length})
-            </button>
+  return (
+    <div className="editorial-grid-bg min-h-screen bg-[#0a0908] text-[#f3eee7]">
+      {/* Navegação Editorial Minimalista */}
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0a0908]/85 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+          <button
+            onClick={() => setTab('explore')}
+            className="text-left transition hover:opacity-85"
+          >
+            <p className="font-serif text-2xl font-medium tracking-[0.06em] text-[#f8f3eb]">
+              ATELIER <span className="italic text-[#c8a97e]">Olfativo</span>
+            </p>
+            <p className="text-[10px] uppercase tracking-[0.26em] text-stone-500">
+              Perfumaria Interativa 3D • Brasil & Mundo
+            </p>
+          </button>
+
+          <nav className="flex items-center gap-6">
+            {[
+              { id: 'explore', label: `Explorar (${total || 2344})` },
+              { id: 'compare', label: 'Comparar' },
+              { id: 'shelf', label: `Prateleira 3D (${shelfIds.length})` },
+            ].map((item) => {
+              const active = tab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => setTab(item.id as 'explore' | 'compare' | 'shelf')}
+                  className={`relative pb-1 text-xs font-medium uppercase tracking-[0.18em] transition ${
+                    active ? 'text-[#f8f3eb]' : 'text-stone-400 hover:text-stone-200'
+                  }`}
+                >
+                  {item.label}
+                  {active && (
+                    <span className="absolute inset-x-0 -bottom-[17px] h-[1.5px] bg-[#c8a97e]" />
+                  )}
+                </button>
+              );
+            })}
           </nav>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      <main className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
         {error && (
-          <div className="mb-6 rounded-xl border border-red-500/30 bg-red-950/40 px-4 py-3 text-sm text-red-200">
+          <div className="mb-6 rounded-2xl border border-red-500/30 bg-red-950/30 px-4 py-3 text-sm text-red-200">
             {error}
           </div>
         )}
 
-        {tab === 'explore' ? (
-          <div className="space-y-8">
-            {/* Estúdio 3D + Tradutor Olfativo do Perfume Selecionado */}
+        {tab === 'explore' && (
+          <div className="space-y-12">
+            {/* Palco Editorial 3D + Ficha Olfativa */}
             {selected && (
-              <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-                {/* Coluna 3D */}
+              <section className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+                {/* Frasco 3D com Borrifada */}
                 <div className="lg:col-span-5">
-                  <div className="mb-2 flex items-center justify-between">
-                    <span className="text-xs font-medium uppercase tracking-wider text-zinc-400">
-                      Visualizador 3D Interativo
+                  <div className="mb-2.5 flex items-center justify-between">
+                    <span className="text-[10px] uppercase tracking-[0.24em] text-stone-400">
+                      Estúdio 3D • Interação Real
                     </span>
                     <button
                       onClick={() => setAutoRotate((r) => !r)}
-                      className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-xs transition ${
-                        autoRotate
-                          ? 'bg-amber-500/15 text-amber-300 ring-1 ring-amber-500/30'
-                          : 'bg-zinc-900 text-zinc-400 hover:text-zinc-200'
-                      }`}
+                      className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.15em] text-stone-400 transition hover:text-[#c8a97e]"
                     >
-                      <RotateCw className={`h-3.5 w-3.5 ${autoRotate ? 'animate-spin' : ''}`} />
-                      {autoRotate ? 'Girando' : 'Pausado'}
+                      <RotateCw className={`h-3 w-3 ${autoRotate ? 'animate-spin' : ''}`} />
+                      {autoRotate ? 'Rotação ativa' : 'Rotação pausada'}
                     </button>
                   </div>
                   <PerfumeBottle3D perfume={selected} autoRotate={autoRotate} />
                 </div>
 
-                {/* Coluna Tradutor de Cheiro */}
-                <div className="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 lg:col-span-7">
-                  <div className="space-y-5">
-                    <div className="flex flex-wrap items-start justify-between gap-4">
+                {/* Ficha Editorial do Perfume */}
+                <div className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#110f0d]/90 p-7 lg:col-span-7">
+                  <div className="space-y-6">
+                    <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5">
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-widest text-amber-400">
+                        <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#c8a97e]">
                           {selected.house} • {selected.concentration_label}
                         </p>
-                        <h2 className="mt-1 text-3xl font-bold tracking-tight text-white">
+                        <h2 className="mt-1.5 font-serif text-4xl font-medium tracking-tight text-[#fbf7f0] sm:text-5xl">
                           {selected.name}
                         </h2>
-                        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+
+                        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
                           {selected.is_brazilian && (
-                            <span className="rounded-full bg-emerald-500/15 px-3 py-1 font-semibold text-emerald-300 ring-1 ring-emerald-500/30">
-                              🇧🇷 Nacional
+                            <span className="rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3 py-0.5 text-emerald-300">
+                              🇧🇷 Perfumaria Nacional
                             </span>
                           )}
-                          <span className="rounded-full bg-zinc-800 px-3 py-1 font-medium text-zinc-200">
+                          <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-0.5 text-stone-200">
                             {selected.family_pt}
                           </span>
-                          {selected.secondary_family_pt && (
-                            <span className="rounded-full bg-zinc-800/70 px-3 py-1 text-zinc-300">
-                              + {selected.secondary_family_pt}
-                            </span>
-                          )}
                           {selected.gender_pt && (
-                            <span className="rounded-full bg-zinc-800/70 px-3 py-1 text-zinc-300">
+                            <span className="rounded-full border border-white/10 px-3 py-0.5 text-stone-300">
                               {selected.gender_pt}
                             </span>
                           )}
                           {selected.year && (
-                            <span className="rounded-full bg-zinc-800/70 px-3 py-1 text-zinc-400">
-                              {selected.year}
-                            </span>
+                            <span className="text-stone-500">• {selected.year}</span>
                           )}
                         </div>
                       </div>
 
-                      <button
-                        onClick={() => toggleShelf(selected)}
-                        className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition ${
-                          isInShelf(selected.id)
-                            ? 'bg-amber-500 text-zinc-950 hover:bg-amber-400'
-                            : 'border border-zinc-700 bg-zinc-900 text-zinc-100 hover:border-amber-500/60 hover:text-amber-300'
-                        }`}
-                      >
-                        {isInShelf(selected.id) ? (
-                          <>
-                            <BookmarkCheck className="h-4 w-4" />
-                            Na minha prateleira
-                          </>
-                        ) : (
-                          <>
-                            <Bookmark className="h-4 w-4" />
-                            Salvar na prateleira
-                          </>
-                        )}
-                      </button>
+                      {/* Bloco de Preço Médio Estimado */}
+                      <div className="rounded-2xl border border-[#c8a97e]/25 bg-[#171410] px-4 py-3 text-right">
+                        <p className="text-[10px] uppercase tracking-[0.2em] text-stone-400">
+                          Média Estimada
+                        </p>
+                        <p className="mt-0.5 font-serif text-3xl font-semibold text-[#f3e2c4]">
+                          {formatBRL(selected.price_avg_brl)}
+                        </p>
+                        <p className="text-[11px] text-stone-400">
+                          {formatBRL(selected.price_min_brl)} a {formatBRL(selected.price_max_brl)}
+                        </p>
+                      </div>
                     </div>
 
-                    {selected.description && (
-                      <p className="text-sm leading-relaxed text-zinc-300">
-                        {selected.description}
-                      </p>
-                    )}
+                    {/* Descrição Natural em Português */}
+                    <p className="text-sm leading-relaxed text-stone-300">{selected.description}</p>
 
-                    {/* Perfil / Acordes */}
-                    <div>
-                      <h3 className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                        <Flame className="h-3.5 w-3.5 text-amber-400" />
-                        Sensação do Cheiro (Acordes)
-                      </h3>
+                    {/* Acordes / Sensação */}
+                    <div className="space-y-2.5">
+                      <p className="text-[10px] uppercase tracking-[0.24em] text-stone-400">
+                        Assinatura Olfativa
+                      </p>
                       <div className="flex flex-wrap gap-2">
                         {selected.character_pt.map((ch) => (
                           <span
                             key={ch}
-                            className="rounded-lg border border-amber-500/20 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-200"
+                            className="rounded-full border border-[#c8a97e]/25 bg-[#c8a97e]/10 px-3 py-1 text-xs font-medium text-[#e9d3af]"
                           >
                             {ch}
                           </span>
@@ -296,38 +295,37 @@ export default function App() {
                       </div>
                     </div>
 
-                    {/* Pirâmide Olfativa */}
-                    <div>
-                      <h3 className="mb-2.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                        <Droplets className="h-3.5 w-3.5 text-sky-400" />
+                    {/* Pirâmide / Notas em Português */}
+                    <div className="space-y-3">
+                      <p className="text-[10px] uppercase tracking-[0.24em] text-stone-400">
                         {selected.has_pyramid
-                          ? 'Pirâmide Olfativa (como evolui na pele)'
+                          ? 'Evolução na Pele (Pirâmide Olfativa)'
                           : 'Notas Principais'}
-                      </h3>
+                      </p>
 
                       {selected.has_pyramid ? (
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                          <div className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-3">
-                            <p className="text-[11px] font-semibold uppercase text-emerald-400">
-                              1. Topo (primeiros min)
+                          <div className="rounded-2xl border border-white/10 bg-black/30 p-3.5">
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#c8a97e]">
+                              01 · Saída
                             </p>
-                            <p className="mt-1 text-xs leading-relaxed text-zinc-300">
+                            <p className="mt-1.5 text-xs leading-relaxed text-stone-300">
                               {(selected.top_notes_pt ?? selected.top_notes).join(', ') || '—'}
                             </p>
                           </div>
-                          <div className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-3">
-                            <p className="text-[11px] font-semibold uppercase text-amber-400">
-                              2. Coração (corpo)
+                          <div className="rounded-2xl border border-white/10 bg-black/30 p-3.5">
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#c8a97e]">
+                              02 · Coração
                             </p>
-                            <p className="mt-1 text-xs leading-relaxed text-zinc-300">
+                            <p className="mt-1.5 text-xs leading-relaxed text-stone-300">
                               {(selected.heart_notes_pt ?? selected.heart_notes).join(', ') || '—'}
                             </p>
                           </div>
-                          <div className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-3">
-                            <p className="text-[11px] font-semibold uppercase text-rose-400">
-                              3. Fundo (fixação)
+                          <div className="rounded-2xl border border-white/10 bg-black/30 p-3.5">
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#c8a97e]">
+                              03 · Fundo
                             </p>
-                            <p className="mt-1 text-xs leading-relaxed text-zinc-300">
+                            <p className="mt-1.5 text-xs leading-relaxed text-stone-300">
                               {(selected.base_notes_pt ?? selected.base_notes).join(', ') || '—'}
                             </p>
                           </div>
@@ -337,7 +335,7 @@ export default function App() {
                           {(selected.notes_pt ?? selected.notes).map((n) => (
                             <span
                               key={n}
-                              className="rounded-md bg-zinc-800 px-2.5 py-1 text-xs text-zinc-200"
+                              className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-stone-200"
                             >
                               {n}
                             </span>
@@ -347,93 +345,184 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Ocasião / Estações */}
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800 pt-4 text-xs text-zinc-400">
-                    <div className="flex items-center gap-2">
-                      <Sun className="h-4 w-4 text-amber-400" />
+                  {/* Rodapé da Ficha: Ocasião + Botões de Ação */}
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+                    <div className="flex flex-wrap items-center gap-4 text-xs text-stone-400">
                       <span>Estações: {selected.seasons_pt.join(', ') || 'Versátil'}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Tag className="h-4 w-4 text-zinc-500" />
+                      <span>•</span>
                       <span>Uso: {selected.times_of_day_pt.join(', ') || 'Qualquer hora'}</span>
+                    </div>
+
+                    <div className="flex items-center gap-2.5">
+                      <button
+                        onClick={() => openCompareWith(selected)}
+                        className="flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-stone-200 transition hover:border-[#c8a97e] hover:text-[#c8a97e]"
+                      >
+                        <ArrowLeftRight className="h-3.5 w-3.5" />
+                        Comparar
+                      </button>
+
+                      <button
+                        onClick={() => toggleShelf(selected)}
+                        className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
+                          isInShelf(selected.id)
+                            ? 'bg-[#c8a97e] text-black hover:brightness-110'
+                            : 'border border-[#c8a97e]/50 bg-[#c8a97e]/15 text-[#f2dfbe] hover:bg-[#c8a97e]/25'
+                        }`}
+                      >
+                        {isInShelf(selected.id) ? (
+                          <>
+                            <BookmarkCheck className="h-3.5 w-3.5" />
+                            Na Prateleira 3D
+                          </>
+                        ) : (
+                          <>
+                            <Bookmark className="h-3.5 w-3.5" />
+                            Salvar na Prateleira
+                          </>
+                        )}
+                      </button>
                     </div>
                   </div>
                 </div>
               </section>
             )}
 
-            {/* Perfumes Parecidos (Laços Olfativos) */}
+            {/* Laços Olfativos — Perfumes Parecidos */}
             {selected && (
-              <section className="space-y-3">
-                <div className="flex items-center justify-between">
+              <section className="space-y-4">
+                <div className="flex flex-wrap items-end justify-between gap-2">
                   <div>
-                    <h3 className="text-lg font-semibold text-white">
-                      Laços Olfativos — Parecidos com {selected.name}
-                    </h3>
-                    <p className="text-xs text-zinc-400">
-                      Clique em qualquer perfume parecido para explorar e ver o frasco 3D dele
+                    <p className="text-[10px] uppercase tracking-[0.24em] text-[#c8a97e]">
+                      Conexões Olfativas
                     </p>
+                    <h3 className="font-serif text-3xl font-medium text-[#f8f3eb]">
+                      Parecidos com {selected.name}
+                    </h3>
                   </div>
+                  <p className="text-xs text-stone-500">
+                    Clique para abrir no Estúdio 3D ou compare diretamente
+                  </p>
                 </div>
 
                 {loadingSimilar ? (
-                  <p className="text-sm text-zinc-400">Calculando similaridade...</p>
+                  <p className="text-sm text-stone-400">Mapeando laços olfativos...</p>
                 ) : (
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
                     {similar.map((item) => (
-                      <button
+                      <div
                         key={item.perfume.id}
                         onClick={() => {
                           setSelected(item.perfume);
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
-                        className="group flex flex-col justify-between rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 text-left transition hover:border-amber-500/50 hover:bg-zinc-900"
+                        className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-white/10 bg-[#12100e] p-4 transition hover:border-[#c8a97e]/50 hover:bg-[#171411]"
                       >
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="flex items-center gap-2.5">
-                            <span
-                              className="h-8 w-8 shrink-0 rounded-lg border border-white/10 shadow-inner"
-                              style={{ backgroundColor: item.perfume.visual.liquid }}
-                            />
-                            <div>
-                              <p className="text-sm font-semibold text-zinc-100 group-hover:text-amber-300">
-                                {item.perfume.name}
-                              </p>
-                              <p className="text-xs text-zinc-400">{item.perfume.house}</p>
+                        <div>
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="flex items-center gap-3 min-w-0">
+                              <span
+                                className="h-9 w-9 shrink-0 rounded-xl border border-white/10 shadow-inner"
+                                style={{ backgroundColor: item.perfume.visual.liquid }}
+                              />
+                              <div className="min-w-0">
+                                <p className="truncate font-serif text-lg font-medium text-[#f8f3eb] group-hover:text-[#e5ca9d]">
+                                  {item.perfume.name}
+                                </p>
+                                <p className="truncate text-xs text-stone-400">
+                                  {item.perfume.house} {item.perfume.is_brazilian ? '• 🇧🇷' : ''}
+                                </p>
+                              </div>
                             </div>
+                            <span className="shrink-0 rounded-full border border-[#c8a97e]/35 bg-[#c8a97e]/10 px-2.5 py-0.5 text-xs font-semibold text-[#e5ca9d]">
+                              {item.similarity}%
+                            </span>
                           </div>
-                          <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-bold text-emerald-300 ring-1 ring-emerald-500/30">
-                            {item.similarity}%
-                          </span>
+                          <p className="mt-3 text-xs leading-relaxed text-stone-400">
+                            {item.reason}
+                          </p>
                         </div>
-                        <p className="mt-3 text-xs leading-relaxed text-zinc-400">{item.reason}</p>
-                      </button>
+
+                        <div className="mt-3.5 flex items-center justify-between border-t border-white/5 pt-2.5 text-xs">
+                          <span className="text-stone-300">
+                            ~{formatBRL(item.perfume.price_avg_brl)}
+                          </span>
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              openCompareWith(selected, item.perfume);
+                            }}
+                            className="flex items-center gap-1 text-[11px] uppercase tracking-wider text-[#c8a97e] hover:underline"
+                          >
+                            <ArrowLeftRight className="h-3 w-3" />
+                            Comparar
+                          </button>
+                        </div>
+                      </div>
                     ))}
                   </div>
                 )}
               </section>
             )}
 
-            {/* Barra de Busca e Filtros do Catálogo */}
-            <section className="space-y-4 border-t border-zinc-800/80 pt-6">
+            {/* Catálogo + Filtros (incluindo Uso: Dia / Fim de tarde / Noite) */}
+            <section className="space-y-5 border-t border-white/10 pt-8">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.24em] text-[#c8a97e]">
+                    Acervo Completo
+                  </p>
+                  <h3 className="font-serif text-3xl font-medium text-[#f8f3eb]">
+                    Explorar Fragrâncias
+                  </h3>
+                </div>
+
+                {/* Filtro rápido de Período de Uso (Dia / Fim de tarde / Noite) */}
+                <div className="flex flex-wrap items-center gap-1.5 rounded-full border border-white/10 bg-[#12100e] p-1">
+                  {[
+                    { value: '', label: 'Todos os horários', icon: null },
+                    { value: 'Dia', label: 'Dia', icon: Sun },
+                    { value: 'Fim de tarde', label: 'Fim de tarde', icon: Sunset },
+                    { value: 'Noite', label: 'Noite', icon: Moon },
+                  ].map((opt) => {
+                    const Icon = opt.icon;
+                    const active = selectedTime === opt.value;
+                    return (
+                      <button
+                        key={opt.label}
+                        onClick={() => setSelectedTime(opt.value)}
+                        className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                          active
+                            ? 'bg-[#c8a97e] text-black'
+                            : 'text-stone-400 hover:text-stone-100'
+                        }`}
+                      >
+                        {Icon && <Icon className="h-3.5 w-3.5" />}
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               <div className="flex flex-col gap-3 md:flex-row">
                 <div className="relative flex-1">
-                  <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+                  <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-500" />
                   <input
                     type="text"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Buscar por perfume (ex: Malbec, Kaiak, Libre), marca (Boticário, Natura) ou nota..."
-                    className="w-full rounded-xl border border-zinc-800 bg-zinc-900 py-2.5 pl-10 pr-4 text-sm text-zinc-100 placeholder-zinc-500 focus:border-amber-500/60 focus:outline-none"
+                    placeholder="Buscar por perfume (Malbec, Kaiak, Libre), marca (Boticário, Natura) ou nota (Baunilha)..."
+                    className="w-full rounded-full border border-white/10 bg-[#12100e] py-2.5 pl-11 pr-4 text-sm text-[#f3eee7] placeholder-stone-500 focus:border-[#c8a97e]/60 focus:outline-none"
                   />
                 </div>
 
                 <button
                   onClick={() => setOnlyBrazilian((v) => !v)}
-                  className={`flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition ${
+                  className={`flex items-center justify-center gap-2 rounded-full border px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition ${
                     onlyBrazilian
                       ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-300'
-                      : 'border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-700'
+                      : 'border-white/10 bg-[#12100e] text-stone-300 hover:border-white/25'
                   }`}
                 >
                   🇧🇷 Só Nacionais
@@ -442,7 +531,7 @@ export default function App() {
                 <select
                   value={selectedFamily}
                   onChange={(e) => setSelectedFamily(e.target.value)}
-                  className="rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2.5 text-sm text-zinc-200 focus:border-amber-500/60 focus:outline-none"
+                  className="rounded-full border border-white/10 bg-[#12100e] px-4 py-2.5 text-xs text-stone-200 focus:border-[#c8a97e]/60 focus:outline-none"
                 >
                   <option value="">Todas as famílias</option>
                   {filters?.families.map((f) => (
@@ -455,7 +544,7 @@ export default function App() {
                 <select
                   value={selectedSeason}
                   onChange={(e) => setSelectedSeason(e.target.value)}
-                  className="rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2.5 text-sm text-zinc-200 focus:border-amber-500/60 focus:outline-none"
+                  className="rounded-full border border-white/10 bg-[#12100e] px-4 py-2.5 text-xs text-stone-200 focus:border-[#c8a97e]/60 focus:outline-none"
                 >
                   <option value="">Todas as estações</option>
                   {filters?.seasons.map((s) => (
@@ -466,19 +555,20 @@ export default function App() {
                 </select>
               </div>
 
-              <div className="flex items-center justify-between text-xs text-zinc-400">
+              <div className="flex items-center justify-between text-xs text-stone-500">
                 <span>
-                  Mostrando {perfumes.length} de {total} perfumes encontrados
+                  Exibindo {perfumes.length} de {total} fragrâncias
                 </span>
-                {(query || selectedFamily || selectedSeason || onlyBrazilian) && (
+                {(query || selectedFamily || selectedSeason || selectedTime || onlyBrazilian) && (
                   <button
                     onClick={() => {
                       setQuery('');
                       setSelectedFamily('');
                       setSelectedSeason('');
+                      setSelectedTime('');
                       setOnlyBrazilian(false);
                     }}
-                    className="text-amber-400 hover:underline"
+                    className="text-[#c8a97e] hover:underline"
                   >
                     Limpar filtros
                   </button>
@@ -486,9 +576,9 @@ export default function App() {
               </div>
 
               {loadingList ? (
-                <p className="py-10 text-center text-sm text-zinc-400">Carregando catálogo...</p>
+                <p className="py-12 text-center text-sm text-stone-400">Carregando acervo...</p>
               ) : (
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
                   {perfumes.map((p) => {
                     const active = selected?.id === p.id;
                     return (
@@ -498,23 +588,23 @@ export default function App() {
                           setSelected(p);
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
-                        className={`cursor-pointer rounded-xl border p-4 transition ${
+                        className={`group cursor-pointer rounded-2xl border p-4 transition ${
                           active
-                            ? 'border-amber-500/70 bg-amber-500/10'
-                            : 'border-zinc-800 bg-zinc-900/40 hover:border-zinc-700 hover:bg-zinc-900'
+                            ? 'border-[#c8a97e]/70 bg-[#1a1611]'
+                            : 'border-white/10 bg-[#110f0d] hover:border-white/25 hover:bg-[#161310]'
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <div className="flex items-center gap-2.5">
+                          <div className="flex items-center gap-3 min-w-0">
                             <span
-                              className="h-9 w-9 shrink-0 rounded-lg border border-white/10"
+                              className="h-10 w-10 shrink-0 rounded-xl border border-white/10"
                               style={{ backgroundColor: p.visual.liquid }}
                             />
                             <div className="min-w-0">
-                              <p className="truncate text-sm font-semibold text-zinc-100">
+                              <p className="truncate font-serif text-lg font-medium text-[#f8f3eb] group-hover:text-[#e5ca9d]">
                                 {p.name}
                               </p>
-                              <p className="truncate text-xs text-zinc-400">{p.house}</p>
+                              <p className="truncate text-xs text-stone-400">{p.house}</p>
                             </div>
                           </div>
                           <button
@@ -522,34 +612,29 @@ export default function App() {
                               e.stopPropagation();
                               toggleShelf(p);
                             }}
-                            title="Salvar na prateleira"
-                            className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-amber-300"
+                            title="Salvar na prateleira 3D"
+                            className="rounded-full p-1.5 text-stone-500 transition hover:bg-white/5 hover:text-[#c8a97e]"
                           >
                             {isInShelf(p.id) ? (
-                              <BookmarkCheck className="h-4 w-4 text-amber-400" />
+                              <BookmarkCheck className="h-4 w-4 text-[#c8a97e]" />
                             ) : (
                               <Bookmark className="h-4 w-4" />
                             )}
                           </button>
                         </div>
 
-                        <div className="mt-3 flex flex-wrap gap-1.5">
+                        <div className="mt-3 flex flex-wrap items-center gap-1.5">
                           {p.is_brazilian && (
-                            <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-[11px] font-medium text-emerald-300">
+                            <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-medium text-emerald-300">
                               🇧🇷 BR
                             </span>
                           )}
-                          <span className="rounded bg-zinc-800 px-2 py-0.5 text-[11px] text-zinc-300">
+                          <span className="rounded-full border border-white/10 px-2 py-0.5 text-[10px] text-stone-300">
                             {p.family_pt}
                           </span>
-                          {p.character_pt.slice(0, 2).map((c) => (
-                            <span
-                              key={c}
-                              className="rounded bg-zinc-950 px-2 py-0.5 text-[11px] text-zinc-400"
-                            >
-                              {c}
-                            </span>
-                          ))}
+                          <span className="ml-auto text-xs font-medium text-[#c8a97e]">
+                            ~{formatBRL(p.price_avg_brl)}
+                          </span>
                         </div>
                       </div>
                     );
@@ -558,15 +643,33 @@ export default function App() {
               )}
             </section>
           </div>
-        ) : (
-          /* Aba Minha Prateleira 3D & Recomendações Personalizadas */
+        )}
+
+        {tab === 'compare' && (
+          <CompareView
+            initialA={compareA}
+            initialB={compareB}
+            onInspectPerfume={(p) => {
+              setSelected(p);
+              setTab('explore');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        )}
+
+        {tab === 'shelf' && (
           <div className="space-y-8">
             <section className="space-y-4">
               <div>
-                <h2 className="text-2xl font-bold text-white">Minha Prateleira 3D</h2>
-                <p className="mt-1 text-sm text-zinc-400">
-                  Sua coleção exposta em uma estante planejada com iluminação LED — passe o mouse e
-                  clique nos frascos para inspecionar, ou veja recomendações baseadas no seu gosto.
+                <p className="text-[10px] uppercase tracking-[0.24em] text-[#c8a97e]">
+                  Sua Coleção Pessoal
+                </p>
+                <h2 className="font-serif text-4xl font-medium text-[#f8f3eb]">
+                  Minha Prateleira 3D
+                </h2>
+                <p className="mt-1 text-sm text-stone-400">
+                  Estante planejada com painel ripado e iluminação LED — gire o ambiente e clique
+                  nos frascos para abrir no Estúdio 3D.
                 </p>
               </div>
 
@@ -581,11 +684,10 @@ export default function App() {
               />
 
               {shelfIds.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-zinc-800 p-8 text-center">
-                  <p className="text-sm text-zinc-400">
-                    Sua prateleira ainda está vazia. Volte em <strong>Explorar</strong> e clique em{' '}
-                    <strong>Salvar na prateleira</strong> nos perfumes que você tem ou gosta para
-                    vê-los aparecer aqui em 3D!
+                <div className="rounded-2xl border border-dashed border-white/15 p-8 text-center">
+                  <p className="text-sm text-stone-400">
+                    Sua prateleira ainda está vazia. Volte em <strong>Explorar</strong> e salve os
+                    perfumes que você possui ou gosta para vê-los aqui em 3D.
                   </p>
                 </div>
               ) : (
@@ -595,7 +697,7 @@ export default function App() {
                     return (
                       <div
                         key={id}
-                        className="flex items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/60 p-3.5"
+                        className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#12100e] p-3.5"
                       >
                         <button
                           onClick={() => {
@@ -608,15 +710,17 @@ export default function App() {
                         >
                           {p && (
                             <span
-                              className="h-7 w-7 shrink-0 rounded-md border border-white/10"
+                              className="h-8 w-8 shrink-0 rounded-lg border border-white/10"
                               style={{ backgroundColor: p.visual.liquid }}
                             />
                           )}
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold text-white hover:text-amber-300">
+                            <p className="truncate font-serif text-base font-medium text-white hover:text-[#c8a97e]">
                               {p?.name ?? id}
                             </p>
-                            <p className="truncate text-xs text-zinc-400">{p?.house ?? ''}</p>
+                            <p className="truncate text-xs text-stone-400">
+                              {p?.house ?? ''} • ~{formatBRL(p?.price_avg_brl)}
+                            </p>
                           </div>
                         </button>
                         <button
@@ -633,14 +737,19 @@ export default function App() {
             </section>
 
             {shelfIds.length > 0 && (
-              <section className="space-y-3">
-                <h3 className="text-lg font-semibold text-white">
-                  Recomendados para o seu perfil olfativo
-                </h3>
+              <section className="space-y-4 border-t border-white/10 pt-6">
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.24em] text-[#c8a97e]">
+                    Curadoria Inteligente
+                  </p>
+                  <h3 className="font-serif text-3xl font-medium text-[#f8f3eb]">
+                    Recomendados para o seu perfil
+                  </h3>
+                </div>
                 {loadingRecs ? (
-                  <p className="text-sm text-zinc-400">Calculando recomendações...</p>
+                  <p className="text-sm text-stone-400">Calculando recomendações...</p>
                 ) : (
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
                     {shelfRecs.map((rec) => (
                       <button
                         key={rec.perfume.id}
@@ -648,26 +757,28 @@ export default function App() {
                           setSelected(rec.perfume);
                           setTab('explore');
                         }}
-                        className="flex flex-col justify-between rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 text-left transition hover:border-amber-500/50"
+                        className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#12100e] p-4 text-left transition hover:border-[#c8a97e]/50"
                       >
                         <div>
                           <div className="flex items-center justify-between gap-2">
                             <span
-                              className="h-7 w-7 rounded-lg"
+                              className="h-7 w-7 rounded-lg border border-white/10"
                               style={{ backgroundColor: rec.perfume.visual.liquid }}
                             />
-                            <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-bold text-amber-300">
-                              {rec.similarity}% match
+                            <span className="rounded-full border border-[#c8a97e]/30 bg-[#c8a97e]/10 px-2.5 py-0.5 text-xs font-semibold text-[#e5ca9d]">
+                              {rec.similarity}%
                             </span>
                           </div>
-                          <p className="mt-2 text-sm font-semibold text-zinc-100">
+                          <p className="mt-2.5 font-serif text-lg font-medium text-[#f8f3eb]">
                             {rec.perfume.name}
                           </p>
-                          <p className="text-xs text-zinc-400">{rec.perfume.house}</p>
+                          <p className="text-xs text-stone-400">
+                            {rec.perfume.house} • ~{formatBRL(rec.perfume.price_avg_brl)}
+                          </p>
                         </div>
-                        <div className="mt-3 space-y-1 text-xs text-zinc-400">
+                        <div className="mt-3 space-y-1 text-xs text-stone-400">
                           {rec.closest_in_shelf && (
-                            <p className="text-amber-300/90">
+                            <p className="text-[#c8a97e]">
                               Puxado por: {rec.closest_in_shelf.name}
                             </p>
                           )}

@@ -70,6 +70,7 @@ class PerfumeEngine:
         character: str | None = None,
         house: str | None = None,
         season: str | None = None,
+        time_of_day: str | None = None,
         only_brazilian: bool = False,
         limit: int = 24,
         offset: int = 0,
@@ -121,6 +122,15 @@ class PerfumeEngine:
                 for p in results
                 if any(x.lower() == s for x in p["seasons_pt"])
                 or any(x.lower() == s for x in p["seasons"])
+            ]
+
+        if time_of_day and time_of_day.strip():
+            t = time_of_day.strip().lower()
+            results = [
+                p
+                for p in results
+                if any(x.lower() == t for x in p["times_of_day_pt"])
+                or any(x.lower() == t for x in p["times_of_day"])
             ]
 
         total = len(results)
@@ -189,6 +199,46 @@ class PerfumeEngine:
                 }
             )
         return matches
+
+    def compare(self, id_a: str, id_b: str) -> dict[str, Any] | None:
+        idx_a = self.by_id.get(id_a)
+        idx_b = self.by_id.get(id_b)
+        if idx_a is None or idx_b is None:
+            return None
+
+        a = self.perfumes[idx_a]
+        b = self.perfumes[idx_b]
+        score = float(cosine_similarity(self.matrix[idx_a], self.matrix[idx_b])[0, 0])
+
+        notes_a = a.get("notes_pt") or a["notes"]
+        notes_b = b.get("notes_pt") or b["notes"]
+        map_a = {n.lower(): n for n in notes_a}
+        map_b = {n.lower(): n for n in notes_b}
+
+        shared_notes = [map_a[k] for k in map_a if k in map_b]
+        only_a = [map_a[k] for k in map_a if k not in map_b]
+        only_b = [map_b[k] for k in map_b if k not in map_a]
+
+        chars_a = {c.lower(): c for c in a["character_pt"]}
+        chars_b = {c.lower(): c for c in b["character_pt"]}
+        shared_chars = [chars_a[k] for k in chars_a if k in chars_b]
+
+        price_a = a.get("price_avg_brl") or 0
+        price_b = b.get("price_avg_brl") or 0
+        price_diff = abs(price_a - price_b)
+        cheaper = a["name"] if price_a < price_b else (b["name"] if price_b < price_a else None)
+
+        return {
+            "a": a,
+            "b": b,
+            "similarity": round(score * 100, 1),
+            "shared_notes": shared_notes,
+            "only_a_notes": only_a,
+            "only_b_notes": only_b,
+            "shared_characters": shared_chars,
+            "price_diff_brl": price_diff,
+            "cheaper_name": cheaper,
+        }
 
     def recommend_from_shelf(self, perfume_ids: list[str], limit: int = 10) -> list[dict[str, Any]]:
         valid_indices = [self.by_id[pid] for pid in perfume_ids if pid in self.by_id]

@@ -147,6 +147,74 @@ FAMILY_VISUALS: dict[str, dict[str, str]] = {
 
 SHAPES = ["rectangular", "cylindrical", "rounded"]
 
+NICHE_HOUSES = {
+    "creed", "byredo", "le labo", "parfums de marly", "mfk", "maison francis kurkdjian",
+    "xerjoff", "amouage", "nishane", "diptyque", "jo malone", "jo malone london",
+    "tom ford", "kilian", "by kilian", "initio", "memo paris", "penhaligon's",
+    "frederic malle", "acqua di parma", "tiziana terenzi", "roja dove", "clive christian",
+    "ex nihilo", "bdk parfums", "vilhelm parfumerie", "ds & durga", "aesop", "serge lutens",
+}
+
+BR_HOUSE_PRICES: dict[str, int] = {
+    "o boticário": 209,
+    "o boticario": 209,
+    "natura": 189,
+    "eudora": 159,
+    "jequiti": 119,
+    "hinode": 169,
+    "granado": 249,
+    "phebo": 189,
+    "mahogany": 179,
+    "avatim": 189,
+    "ciclo": 109,
+    "fiorucci": 95,
+    "forum": 165,
+    "giovanna baby": 89,
+    "colcci": 149,
+    "sol de janeiro": 289,
+    "avon": 99,
+}
+
+
+def estimate_price_brl(
+    house: str, name: str, concentration: str, is_brazilian: bool
+) -> dict[str, Any]:
+    """Calcula estimativa realista de preço médio no mercado brasileiro (100ml)."""
+    h_low = house.lower().strip()
+    n_low = name.lower().strip()
+
+    if is_brazilian:
+        base = BR_HOUSE_PRICES.get(h_low, 159)
+        if any(k in n_low for k in ("essencial", "zaad", "lily", "elysée", "elysee", "botica 214", "malbec signature", "malbec black")):
+            base = max(base, 259)
+        elif any(k in n_low for k in ("malbec", "una", "ilia", "ilía", "luna")):
+            base = max(base, 209)
+        tier = "Nacional"
+    elif h_low in NICHE_HOUSES:
+        base = 1790
+        if concentration in ("extrait", "elixir", "parfum"):
+            base = 2290
+        tier = "Alta Perfumaria (Nicho)"
+    else:
+        base = 640
+        if concentration == "eau-de-toilette":
+            base = 540
+        elif concentration in ("extrait", "elixir", "parfum"):
+            base = 820
+        elif concentration == "eau-de-cologne":
+            base = 440
+        tier = "Importado Designer"
+
+    # Faixa +/- 12% arredondada de 10 em 10
+    low = int(round((base * 0.88) / 10.0) * 10)
+    high = int(round((base * 1.12) / 10.0) * 10)
+    return {
+        "price_avg_brl": base,
+        "price_min_brl": low,
+        "price_max_brl": high,
+        "price_tier": tier,
+    }
+
 BR_BRANDS_LOWER = {
     "o boticário",
     "o boticario",
@@ -353,6 +421,7 @@ def build_clean_dataset() -> dict[str, Any]:
             "url": (row.get("url") or "").strip(),
             "source": "scento",
             "visual": pick_visual(pid, family, conc_raw),
+            **estimate_price_brl(house, name, conc_raw, is_br),
         }
         item_obj["description"] = generate_description_pt(item_obj)
         cleaned.append(item_obj)
@@ -474,6 +543,7 @@ def build_clean_dataset() -> dict[str, Any]:
                 "url": "",
                 "source": "doevent-br",
                 "visual": pick_visual(pid, family, "deo-colonia"),
+                **estimate_price_brl(house, name, "deo-colonia", True),
             }
             br_obj["description"] = generate_description_pt(br_obj)
             cleaned.append(br_obj)

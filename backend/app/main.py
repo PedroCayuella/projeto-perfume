@@ -47,6 +47,7 @@ def get_filters() -> dict[str, Any]:
         "characters": engine.characters,
         "houses": engine.houses,
         "seasons": ["Primavera", "Verão", "Outono", "Inverno"],
+        "times_of_day": ["Dia", "Fim de tarde", "Noite"],
     }
 
 
@@ -57,6 +58,7 @@ def list_perfumes(
     character: str | None = Query(default=None),
     house: str | None = Query(default=None),
     season: str | None = Query(default=None),
+    time_of_day: str | None = Query(default=None, description="Filtrar por uso: Dia, Fim de tarde ou Noite"),
     only_brazilian: bool = Query(default=False, description="Filtrar apenas perfumes nacionais"),
     limit: int = Query(default=24, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
@@ -67,10 +69,22 @@ def list_perfumes(
         character=character,
         house=house,
         season=season,
+        time_of_day=time_of_day,
         only_brazilian=only_brazilian,
         limit=limit,
         offset=offset,
     )
+
+
+@app.get("/compare")
+def compare_perfumes(
+    a: str = Query(..., description="ID do primeiro perfume"),
+    b: str = Query(..., description="ID do segundo perfume"),
+) -> dict[str, Any]:
+    result = engine.compare(a, b)
+    if not result:
+        raise HTTPException(status_code=404, detail="Um ou ambos os perfumes não foram encontrados")
+    return result
 
 
 @app.get("/perfumes/{perfume_id}")
