@@ -41,6 +41,16 @@ export async function getSimilarPerfumes(
   );
 }
 
+export async function getPerfumesBatch(
+  perfumeIds: string[]
+): Promise<{ items: Perfume[] }> {
+  return fetchJson<{ items: Perfume[] }>(`${API_BASE}/perfumes/batch`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ perfume_ids: perfumeIds }),
+  });
+}
+
 export async function getShelfRecommendations(
   perfumeIds: string[],
   limit = 8

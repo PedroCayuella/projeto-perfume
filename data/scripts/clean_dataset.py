@@ -24,6 +24,8 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
+from pt_translator import generate_description_pt, translate_notes
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
 SCENTO_CSV = ROOT_DIR / "raw" / "perfumes.csv"
 DOEVENT_CSV = ROOT_DIR / "raw" / "doevent_perfumes.csv"
@@ -307,44 +309,53 @@ def build_clean_dataset() -> dict[str, Any]:
         used_ids.add(pid)
         stats["total_scento"] += 1
 
-        cleaned.append(
-            {
-                "id": pid,
-                "name": name,
-                "house_id": (row.get("house_id") or "").strip(),
-                "house": house,
-                "origin": "Brasil" if is_br else "Internacional",
-                "is_brazilian": is_br,
-                "gender_pt": None,
-                "year": parse_int(row.get("year")),
-                "perfumers": split_clean(row.get("perfumers")),
-                "concentration": conc_raw or None,
-                "concentration_short": conc_short,
-                "concentration_label": conc_label,
-                "family": family,
-                "family_pt": FAMILY_PT.get(family, family),
-                "secondary_family": secondary_family,
-                "secondary_family_pt": FAMILY_PT.get(secondary_family, secondary_family)
-                if secondary_family
-                else None,
-                "character": characters,
-                "character_pt": [CHARACTER_PT.get(c, c.capitalize()) for c in characters],
-                "seasons": seasons,
-                "seasons_pt": [SEASON_PT.get(s, s.capitalize()) for s in seasons],
-                "times_of_day": times,
-                "times_of_day_pt": [TIME_PT.get(t, t.capitalize()) for t in times],
-                "has_pyramid": has_pyramid,
-                "top_notes": top_notes,
-                "heart_notes": heart_notes,
-                "base_notes": base_notes,
-                "notes": all_notes,
-                "description": " ".join((row.get("description") or "").strip().split()),
-                "popularity_rank": parse_int(row.get("popularity_rank")),
-                "url": (row.get("url") or "").strip(),
-                "source": "scento",
-                "visual": pick_visual(pid, family, conc_raw),
-            }
-        )
+        top_notes_pt = translate_notes(top_notes)
+        heart_notes_pt = translate_notes(heart_notes)
+        base_notes_pt = translate_notes(base_notes)
+        notes_pt = translate_notes(all_notes)
+
+        item_obj: dict[str, Any] = {
+            "id": pid,
+            "name": name,
+            "house_id": (row.get("house_id") or "").strip(),
+            "house": house,
+            "origin": "Brasil" if is_br else "Internacional",
+            "is_brazilian": is_br,
+            "gender_pt": None,
+            "year": parse_int(row.get("year")),
+            "perfumers": split_clean(row.get("perfumers")),
+            "concentration": conc_raw or None,
+            "concentration_short": conc_short,
+            "concentration_label": conc_label,
+            "family": family,
+            "family_pt": FAMILY_PT.get(family, family),
+            "secondary_family": secondary_family,
+            "secondary_family_pt": FAMILY_PT.get(secondary_family, secondary_family)
+            if secondary_family
+            else None,
+            "character": characters,
+            "character_pt": [CHARACTER_PT.get(c, c.capitalize()) for c in characters],
+            "seasons": seasons,
+            "seasons_pt": [SEASON_PT.get(s, s.capitalize()) for s in seasons],
+            "times_of_day": times,
+            "times_of_day_pt": [TIME_PT.get(t, t.capitalize()) for t in times],
+            "has_pyramid": has_pyramid,
+            "top_notes": top_notes,
+            "heart_notes": heart_notes,
+            "base_notes": base_notes,
+            "notes": all_notes,
+            "top_notes_pt": top_notes_pt,
+            "heart_notes_pt": heart_notes_pt,
+            "base_notes_pt": base_notes_pt,
+            "notes_pt": notes_pt,
+            "description": "",
+            "popularity_rank": parse_int(row.get("popularity_rank")),
+            "url": (row.get("url") or "").strip(),
+            "source": "scento",
+            "visual": pick_visual(pid, family, conc_raw),
+        }
+        item_obj["description"] = generate_description_pt(item_obj)
+        cleaned.append(item_obj)
 
     # 2. Perfumes Brasileiros (doevent/perfume — origin == Brazil)
     if DOEVENT_CSV.exists():
@@ -425,42 +436,47 @@ def build_clean_dataset() -> dict[str, Any]:
             stats["total_brazilian_added"] += 1
             stats["pyramid_fallback_count"] += 1
 
-            cleaned.append(
-                {
-                    "id": pid,
-                    "name": name,
-                    "house_id": slugify(house),
-                    "house": house,
-                    "origin": "Brasil",
-                    "is_brazilian": True,
-                    "gender_pt": gender_pt,
-                    "year": parse_int(row.get("years")),
-                    "perfumers": [],
-                    "concentration": "deo-colonia",
-                    "concentration_short": "COLÔNIA",
-                    "concentration_label": "Perfumaria Brasileira",
-                    "family": family,
-                    "family_pt": FAMILY_PT.get(family, family),
-                    "secondary_family": sec_family,
-                    "secondary_family_pt": FAMILY_PT.get(sec_family, sec_family) if sec_family else None,
-                    "character": characters,
-                    "character_pt": [CHARACTER_PT.get(c, c.capitalize()) for c in characters],
-                    "seasons": seasons,
-                    "seasons_pt": [SEASON_PT.get(s, s.capitalize()) for s in seasons],
-                    "times_of_day": times,
-                    "times_of_day_pt": [TIME_PT.get(t, t.capitalize()) for t in times],
-                    "has_pyramid": False,
-                    "top_notes": [],
-                    "heart_notes": [],
-                    "base_notes": [],
-                    "notes": notes,
-                    "description": " ".join((row.get("description") or "").strip().split()),
-                    "popularity_rank": pop_rank,
-                    "url": "",
-                    "source": "doevent-br",
-                    "visual": pick_visual(pid, family, "deo-colonia"),
-                }
-            )
+            notes_pt = translate_notes(notes)
+            br_obj: dict[str, Any] = {
+                "id": pid,
+                "name": name,
+                "house_id": slugify(house),
+                "house": house,
+                "origin": "Brasil",
+                "is_brazilian": True,
+                "gender_pt": gender_pt,
+                "year": parse_int(row.get("years")),
+                "perfumers": [],
+                "concentration": "deo-colonia",
+                "concentration_short": "COLÔNIA",
+                "concentration_label": "Perfumaria Brasileira",
+                "family": family,
+                "family_pt": FAMILY_PT.get(family, family),
+                "secondary_family": sec_family,
+                "secondary_family_pt": FAMILY_PT.get(sec_family, sec_family) if sec_family else None,
+                "character": characters,
+                "character_pt": [CHARACTER_PT.get(c, c.capitalize()) for c in characters],
+                "seasons": seasons,
+                "seasons_pt": [SEASON_PT.get(s, s.capitalize()) for s in seasons],
+                "times_of_day": times,
+                "times_of_day_pt": [TIME_PT.get(t, t.capitalize()) for t in times],
+                "has_pyramid": False,
+                "top_notes": [],
+                "heart_notes": [],
+                "base_notes": [],
+                "notes": notes,
+                "top_notes_pt": [],
+                "heart_notes_pt": [],
+                "base_notes_pt": [],
+                "notes_pt": notes_pt,
+                "description": "",
+                "popularity_rank": pop_rank,
+                "url": "",
+                "source": "doevent-br",
+                "visual": pick_visual(pid, family, "deo-colonia"),
+            }
+            br_obj["description"] = generate_description_pt(br_obj)
+            cleaned.append(br_obj)
 
     cleaned.sort(
         key=lambda p: (

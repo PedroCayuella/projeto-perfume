@@ -33,6 +33,10 @@ export interface Perfume {
   heart_notes: string[];
   base_notes: string[];
   notes: string[];
+  top_notes_pt?: string[];
+  heart_notes_pt?: string[];
+  base_notes_pt?: string[];
+  notes_pt?: string[];
   description: string;
   popularity_rank: number | null;
   url: string;

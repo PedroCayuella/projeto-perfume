@@ -88,6 +88,7 @@ class PerfumeEngine:
                 or term in p["house"].lower()
                 or term in p["family_pt"].lower()
                 or any(term in n.lower() for n in p["notes"])
+                or any(term in n.lower() for n in p.get("notes_pt", []))
                 or any(term in c.lower() for c in p["character_pt"])
                 or any(term in c.lower() for c in p["character"])
             ]
@@ -137,8 +138,10 @@ class PerfumeEngine:
         return self.perfumes[idx]
 
     def _explain_match(self, source: dict[str, Any], target: dict[str, Any]) -> dict[str, Any]:
-        src_notes = {n.lower(): n for n in source["notes"]}
-        tgt_notes = {n.lower(): n for n in target["notes"]}
+        src_list = source.get("notes_pt") or source["notes"]
+        tgt_list = target.get("notes_pt") or target["notes"]
+        src_notes = {n.lower(): n for n in src_list}
+        tgt_notes = {n.lower(): n for n in tgt_list}
         shared_notes = [src_notes[k] for k in src_notes if k in tgt_notes]
 
         src_chars = {c.lower(): c for c in source["character_pt"]}

@@ -95,6 +95,16 @@ def get_similar_perfumes(
     }
 
 
+@app.post("/perfumes/batch")
+def get_perfumes_batch(payload: ShelfRequest) -> dict[str, Any]:
+    items = []
+    for pid in payload.perfume_ids:
+        p = engine.get_by_id(pid)
+        if p:
+            items.append(p)
+    return {"items": items}
+
+
 @app.post("/recommendations/shelf")
 def recommend_for_shelf(payload: ShelfRequest) -> dict[str, Any]:
     return {

@@ -13,11 +13,13 @@ import {
 } from 'lucide-react';
 import {
   getFilters,
+  getPerfumesBatch,
   getShelfRecommendations,
   getSimilarPerfumes,
   searchPerfumes,
 } from './api';
 import { PerfumeBottle3D } from './components/PerfumeBottle3D';
+import { Shelf3D } from './components/Shelf3D';
 import type { FiltersResponse, Perfume, SimilarMatch } from './types';
 
 const SHELF_STORAGE_KEY = 'projeto-perfume:shelf-v1';
@@ -101,6 +103,19 @@ export default function App() {
     if (shelfIds.length === 0) {
       setShelfRecs([]);
       return;
+    }
+    // Garantir que todos os perfumes salvos na prateleira tenham dados completos (mesmo após F5)
+    const missing = shelfIds.filter((id) => !shelfPerfumes[id]);
+    if (missing.length > 0) {
+      getPerfumesBatch(missing)
+        .then((res) => {
+          setShelfPerfumes((prev) => {
+            const next = { ...prev };
+            for (const p of res.items) next[p.id] = p;
+            return next;
+          });
+        })
+        .catch(() => {});
     }
     setLoadingRecs(true);
     getShelfRecommendations(shelfIds, 8)
@@ -297,7 +312,7 @@ export default function App() {
                               1. Topo (primeiros min)
                             </p>
                             <p className="mt-1 text-xs leading-relaxed text-zinc-300">
-                              {selected.top_notes.join(', ') || '—'}
+                              {(selected.top_notes_pt ?? selected.top_notes).join(', ') || '—'}
                             </p>
                           </div>
                           <div className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-3">
@@ -305,7 +320,7 @@ export default function App() {
                               2. Coração (corpo)
                             </p>
                             <p className="mt-1 text-xs leading-relaxed text-zinc-300">
-                              {selected.heart_notes.join(', ') || '—'}
+                              {(selected.heart_notes_pt ?? selected.heart_notes).join(', ') || '—'}
                             </p>
                           </div>
                           <div className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-3">
@@ -313,13 +328,13 @@ export default function App() {
                               3. Fundo (fixação)
                             </p>
                             <p className="mt-1 text-xs leading-relaxed text-zinc-300">
-                              {selected.base_notes.join(', ') || '—'}
+                              {(selected.base_notes_pt ?? selected.base_notes).join(', ') || '—'}
                             </p>
                           </div>
                         </div>
                       ) : (
                         <div className="flex flex-wrap gap-1.5">
-                          {selected.notes.map((n) => (
+                          {(selected.notes_pt ?? selected.notes).map((n) => (
                             <span
                               key={n}
                               className="rounded-md bg-zinc-800 px-2.5 py-1 text-xs text-zinc-200"
@@ -544,40 +559,69 @@ export default function App() {
             </section>
           </div>
         ) : (
-          /* Aba Minha Prateleira & Recomendações Personalizadas */
+          /* Aba Minha Prateleira 3D & Recomendações Personalizadas */
           <div className="space-y-8">
-            <section>
-              <h2 className="text-2xl font-bold text-white">Minha Prateleira</h2>
-              <p className="mt-1 text-sm text-zinc-400">
-                Perfumes que você possui ou gosta — usamos o perfil combinado deles para recomendar
-                novas fragrâncias.
-              </p>
+            <section className="space-y-4">
+              <div>
+                <h2 className="text-2xl font-bold text-white">Minha Prateleira 3D</h2>
+                <p className="mt-1 text-sm text-zinc-400">
+                  Sua coleção exposta em uma estante planejada com iluminação LED — passe o mouse e
+                  clique nos frascos para inspecionar, ou veja recomendações baseadas no seu gosto.
+                </p>
+              </div>
+
+              <Shelf3D
+                perfumes={shelfIds
+                  .map((id) => shelfPerfumes[id])
+                  .filter((p): p is Perfume => Boolean(p))}
+                onSelectPerfume={(p) => {
+                  setSelected(p);
+                  setTab('explore');
+                }}
+              />
 
               {shelfIds.length === 0 ? (
-                <div className="mt-6 rounded-2xl border border-dashed border-zinc-800 p-10 text-center">
+                <div className="rounded-2xl border border-dashed border-zinc-800 p-8 text-center">
                   <p className="text-sm text-zinc-400">
                     Sua prateleira ainda está vazia. Volte em <strong>Explorar</strong> e clique em{' '}
-                    <strong>Salvar na prateleira</strong> nos perfumes que você conhece ou gosta.
+                    <strong>Salvar na prateleira</strong> nos perfumes que você tem ou gosta para
+                    vê-los aparecer aqui em 3D!
                   </p>
                 </div>
               ) : (
-                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                   {shelfIds.map((id) => {
                     const p = shelfPerfumes[id];
                     return (
                       <div
                         key={id}
-                        className="flex items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/60 p-4"
+                        className="flex items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/60 p-3.5"
                       >
-                        <div className="min-w-0">
-                          <p className="truncate text-sm font-semibold text-white">
-                            {p?.name ?? id}
-                          </p>
-                          <p className="truncate text-xs text-zinc-400">{p?.house ?? ''}</p>
-                        </div>
+                        <button
+                          onClick={() => {
+                            if (p) {
+                              setSelected(p);
+                              setTab('explore');
+                            }
+                          }}
+                          className="flex min-w-0 items-center gap-2.5 text-left"
+                        >
+                          {p && (
+                            <span
+                              className="h-7 w-7 shrink-0 rounded-md border border-white/10"
+                              style={{ backgroundColor: p.visual.liquid }}
+                            />
+                          )}
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-semibold text-white hover:text-amber-300">
+                              {p?.name ?? id}
+                            </p>
+                            <p className="truncate text-xs text-zinc-400">{p?.house ?? ''}</p>
+                          </div>
+                        </button>
                         <button
                           onClick={() => setShelfIds((prev) => prev.filter((x) => x !== id))}
-                          className="text-xs text-rose-400 hover:underline"
+                          className="ml-2 text-xs text-rose-400 hover:underline"
                         >
                           Remover
                         </button>
