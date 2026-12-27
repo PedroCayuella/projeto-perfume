@@ -411,7 +411,16 @@ export function PerfumeBottle3D({ perfume, autoRotate }: PerfumeBottle3DProps) {
         </div>
       </div>
 
-      <Canvas shadows camera={{ position: [0.3, 0.55, 5.5], fov: 35 }} dpr={[1, 2]}>
+      <Canvas
+        shadows
+        camera={{ position: [0.3, 0.55, 5.5], fov: 35 }}
+        dpr={[1, 2]}
+        gl={{
+          antialias: true,
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.18,
+        }}
+      >
         <ambientLight intensity={mood === 'night' ? 0.25 : 0.42} />
         <spotLight
           position={[4.5, 7, 5]}
@@ -423,10 +432,12 @@ export function PerfumeBottle3D({ perfume, autoRotate }: PerfumeBottle3DProps) {
         />
         <pointLight
           position={[-4, 2.2, -3]}
-          intensity={mood === 'night' ? 1.5 : 0.9}
+          intensity={mood === 'night' ? 1.6 : 1.15}
           color={mood === 'night' ? '#8b7dff' : perfume.visual.accent}
         />
-        <pointLight position={[3, -1.5, 3]} intensity={0.55} color="#ffffff" />
+        {/* Rim light traseiro que acende o líquido colorido dentro do vidro */}
+        <pointLight position={[0, 0.4, -3.2]} intensity={2.2} distance={8} color={perfume.visual.accent} />
+        <pointLight position={[3, -1.5, 3]} intensity={0.65} color="#ffffff" />
 
         <Suspense fallback={null}>
           {/* Softboxes verticais reais de fotografia de produto para reflexos nítidos no vidro */}
