@@ -34,7 +34,8 @@ def link_existing_models() -> int:
     for p in payload["perfumes"]:
         glb = MODELS_DIR / f"{p['id']}.glb"
         if glb.exists() and glb.stat().st_size > 10_000:
-            p["model_url"] = f"/models/{p['id']}.glb"
+            mtime = int(glb.stat().st_mtime)
+            p["model_url"] = f"/models/{p['id']}.glb?v={mtime}"
             linked += 1
         else:
             p["model_url"] = None

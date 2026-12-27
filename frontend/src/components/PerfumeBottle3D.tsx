@@ -210,7 +210,12 @@ function BottleStage({
       <Float speed={1.1} rotationIntensity={0.03} floatIntensity={0.12}>
         <group ref={groupRef} position={[0, -0.38, 0]}>
           {viewMode === 'photo' && perfume.model_url ? (
-            <GlbBottleModel modelUrl={perfume.model_url} onTriggerSpray={onTriggerSpray} />
+            <GlbBottleModel
+              modelUrl={perfume.model_url}
+              capOpen={capOpen}
+              sprayCount={sprayCount}
+              onTriggerSpray={onTriggerSpray}
+            />
           ) : viewMode === 'photo' && perfume.image_url ? (
             <RealBottle3DMesh imageUrl={perfume.image_url} onTriggerSpray={onTriggerSpray} />
           ) : (
@@ -503,7 +508,7 @@ export function PerfumeBottle3D({ perfume, autoRotate }: PerfumeBottle3DProps) {
         </button>
 
         <div className="flex items-center gap-2">
-          {viewMode === 'sculpture' && (
+          {(viewMode === 'sculpture' || Boolean(perfume.model_url)) && (
             <button
               onClick={() => setCapOpen((v) => !v)}
               className="rounded-full border border-white/15 bg-black/70 px-3.5 py-1.5 text-xs font-medium text-stone-200 backdrop-blur-md transition hover:border-white/35 hover:text-white"

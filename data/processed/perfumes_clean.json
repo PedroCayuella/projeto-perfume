@@ -7,7 +7,7 @@
     "total_clean": 2344,
     "total_brazilian": 866,
     "total_with_images": 1650,
-    "total_with_3d_models": 13
+    "total_with_3d_models": 113
   },
   "perfumes": [
     {
@@ -117,7 +117,7 @@
       "price_max_brl": 720,
       "price_tier": "Importado Designer",
       "image_url": "/images/ysl-libre.jpg",
-      "model_url": null
+      "model_url": "/models/ysl-libre.glb?v=1798408948"
     },
     {
       "id": "guerlain-shalimar",
@@ -230,7 +230,7 @@
       "price_max_brl": 720,
       "price_tier": "Importado Designer",
       "image_url": "/images/guerlain-shalimar.jpg",
-      "model_url": null
+      "model_url": "/models/guerlain-shalimar.glb?v=1798408949"
     },
     {
       "id": "tom-ford-oud-wood",
@@ -315,7 +315,7 @@
       "price_max_brl": 2000,
       "price_tier": "Alta Perfumaria (Nicho)",
       "image_url": "/images/tom-ford-oud-wood.jpg",
-      "model_url": null
+      "model_url": "/models/tom-ford-oud-wood.glb?v=1798408949"
     },
     {
       "id": "creed-aventus",
@@ -451,7 +451,7 @@
       "price_max_brl": 2000,
       "price_tier": "Alta Perfumaria (Nicho)",
       "image_url": "/images/creed-aventus.jpg",
-      "model_url": null
+      "model_url": "/models/creed-aventus.glb?v=1798408949"
     },
     {
       "id": "mfk-baccarat-rouge-540",
@@ -548,7 +548,7 @@
       "price_max_brl": 2000,
       "price_tier": "Alta Perfumaria (Nicho)",
       "image_url": "/images/mfk-baccarat-rouge-540.jpg",
-      "model_url": null
+      "model_url": "/models/mfk-baccarat-rouge-540.glb?v=1798408949"
     },
     {
       "id": "le-labo-santal-33",
@@ -637,7 +637,7 @@
       "price_max_brl": 2000,
       "price_tier": "Alta Perfumaria (Nicho)",
       "image_url": "/images/le-labo-santal-33.jpg",
-      "model_url": null
+      "model_url": "/models/le-labo-santal-33.glb?v=1798408950"
     },
     {
       "id": "byredo-gypsy-water",
@@ -758,7 +758,7 @@
       "price_max_brl": 2000,
       "price_tier": "Alta Perfumaria (Nicho)",
       "image_url": "/images/byredo-gypsy-water.jpg",
-      "model_url": null
+      "model_url": "/models/byredo-gypsy-water.glb?v=1798408950"
     },
     {
       "id": "parfums-de-marly-layton",
@@ -879,7 +879,7 @@
       "price_max_brl": 2000,
       "price_tier": "Alta Perfumaria (Nicho)",
       "image_url": "/images/parfums-de-marly-layton.jpg",
-      "model_url": null
+      "model_url": "/models/parfums-de-marly-layton.glb?v=1798408950"
     },
     {
       "id": "dior-jadore",
@@ -956,7 +956,7 @@
       "price_max_brl": 720,
       "price_tier": "Importado Designer",
       "image_url": "/images/dior-jadore.jpg",
-      "model_url": null
+      "model_url": "/models/dior-jadore.glb?v=1798408950"
     },
     {
       "id": "initio-oud-for-greatness",
@@ -1043,7 +1043,7 @@
       "price_max_brl": 720,
       "price_tier": "Importado Designer",
       "image_url": null,
-      "model_url": null
+      "model_url": "/models/initio-oud-for-greatness.glb?v=1798408951"
     },
     {
       "id": "kilian-angels-share",
@@ -1146,7 +1146,7 @@
       "price_max_brl": 720,
       "price_tier": "Importado Designer",
       "image_url": null,
-      "model_url": null
+      "model_url": "/models/kilian-angels-share.glb?v=1798408951"
     },
     {
       "id": "ysl-black-opium",
@@ -1225,7 +1225,7 @@
       "price_max_brl": 720,
       "price_tier": "Importado Designer",
       "image_url": "/images/ysl-black-opium.jpg",
-      "model_url": null
+      "model_url": "/models/ysl-black-opium.glb?v=1798408951"
     },
     {
       "id": "guerlain-mitsouko",
@@ -1358,7 +1358,7 @@
       "price_max_brl": 720,
       "price_tier": "Importado Designer",
       "image_url": "/images/guerlain-mitsouko.jpg",
-      "model_url": null
+      "model_url": "/models/guerlain-mitsouko.glb?v=1798408951"
     },
     {
       "id": "frederic-malle-portrait-of-a-lady",
@@ -1469,7 +1469,7 @@
       "price_max_brl": 720,
       "price_tier": "Importado Designer",
       "image_url": "/images/frederic-malle-portrait-of-a-lady.jpg",
-      "model_url": null
+      "model_url": "/models/frederic-malle-portrait-of-a-lady.glb?v=1798408952"
     },
     {
       "id": "tom-ford-tobacco-vanille",
@@ -1556,7 +1556,7 @@
       "price_max_brl": 2000,
       "price_tier": "Alta Perfumaria (Nicho)",
       "image_url": "/images/tom-ford-tobacco-vanille.jpg",
-      "model_url": null
+      "model_url": "/models/tom-ford-tobacco-vanille.glb?v=1798408952"
     },
     {
       "id": "creed-silver-mountain-water",
@@ -1665,7 +1665,7 @@
       "price_max_brl": 2000,
       "price_tier": "Alta Perfumaria (Nicho)",
       "image_url": "/images/creed-silver-mountain-water.jpg",
-      "model_url": null
+      "model_url": "/models/creed-silver-mountain-water.glb?v=1798408952"
     },
     {
       "id": "jo-malone-english-pear-and-freesia",
@@ -1756,7 +1756,7 @@
       "price_max_brl": 2000,
       "price_tier": "Alta Perfumaria (Nicho)",
       "image_url": "/images/jo-malone-english-pear-and-freesia.jpg",
-      "model_url": null
+      "model_url": "/models/jo-malone-english-pear-and-freesia.glb?v=1798408952"
     },
     {
       "id": "mfk-aqua-universalis",
@@ -1849,7 +1849,7 @@
       "price_max_brl": 2000,
       "price_tier": "Alta Perfumaria (Nicho)",
       "image_url": "/images/mfk-aqua-universalis.jpg",
-      "model_url": null
+      "model_url": "/models/mfk-aqua-universalis.glb?v=1798408953"
     },
     {
       "id": "le-labo-another-13",
@@ -1932,7 +1932,7 @@
       "price_max_brl": 2000,
       "price_tier": "Alta Perfumaria (Nicho)",
       "image_url": "/images/le-labo-another-13.jpg",
-      "model_url": null
+      "model_url": "/models/le-labo-another-13.glb?v=1798408953"
     },
     {
       "id": "armani-acqua-di-gio",
@@ -2009,7 +2009,7 @@
       "price_max_brl": 720,
       "price_tier": "Importado Designer",
       "image_url": "/images/armani-acqua-di-gio.jpg",
-      "model_url": null
+      "model_url": "/models/armani-acqua-di-gio.glb?v=1798408953"
     },
     {
       "id": "byredo-bal-dafrique",
@@ -2134,7 +2134,7 @@
       "price_max_brl": 2000,
       "price_tier": "Alta Perfumaria (Nicho)",
       "image_url": "/images/byredo-bal-dafrique.jpg",
-      "model_url": null
+      "model_url": "/models/byredo-bal-dafrique.glb?v=1798408954"
     },
     {
       "id": "parfums-de-marly-delina",
@@ -2247,7 +2247,7 @@
       "price_max_brl": 2000,
       "price_tier": "Alta Perfumaria (Nicho)",
       "image_url": "/images/parfums-de-marly-delina.jpg",
-      "model_url": null
+      "model_url": "/models/parfums-de-marly-delina.glb?v=1798408954"
     },
     {
       "id": "prada-paradoxe",
@@ -2328,7 +2328,7 @@
       "price_max_brl": 720,
       "price_tier": "Importado Designer",
       "image_url": "/images/prada-paradoxe.jpg",
-      "model_url": null
+      "model_url": "/models/prada-paradoxe.glb?v=1798408954"
     },
     {
       "id": "initio-side-effect",
@@ -2415,7 +2415,7 @@
       "price_max_brl": 720,
       "price_tier": "Importado Designer",
       "image_url": null,
-      "model_url": null
+      "model_url": "/models/initio-side-effect.glb?v=1798408954"
     },
     {
       "id": "kilian-love-dont-be-shy",
@@ -2516,7 +2516,7 @@
       "price_max_brl": 720,
       "price_tier": "Importado Designer",
       "image_url": null,
-      "model_url": null
+      "model_url": "/models/kilian-love-dont-be-shy.glb?v=1798408955"
     },
     {
       "id": "amouage-reflection-man",
@@ -3862,7 +3862,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-floratta-amor-de-lavanda.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-floratta-amor-de-lavanda.glb?v=1798408955"
     },
     {
       "id": "br-o-boticario-floratta-blue",
@@ -3947,7 +3947,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-floratta-blue.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-floratta-blue.glb?v=1798408955"
     },
     {
       "id": "br-o-boticario-floratta-fleur-supreme",
@@ -4040,7 +4040,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-floratta-fleur-supreme.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-floratta-fleur-supreme.glb?v=1798408956"
     },
     {
       "id": "br-o-boticario-floratta-flores-secretas",
@@ -4127,7 +4127,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-floratta-flores-secretas.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-floratta-flores-secretas.glb?v=1798408956"
     },
     {
       "id": "br-o-boticario-floratta-in-gold",
@@ -4218,7 +4218,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-floratta-in-gold.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-floratta-in-gold.glb?v=1798408956"
     },
     {
       "id": "br-o-boticario-floratta-in-rose",
@@ -4299,7 +4299,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-floratta-in-rose.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-floratta-in-rose.glb?v=1798408956"
     },
     {
       "id": "br-o-boticario-floratta-l-amore",
@@ -4396,7 +4396,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-floratta-l-amore.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-floratta-l-amore.glb?v=1798408957"
     },
     {
       "id": "br-o-boticario-floratta-love-flower",
@@ -4495,7 +4495,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-floratta-love-flower.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-floratta-love-flower.glb?v=1798408957"
     },
     {
       "id": "br-o-boticario-floratta-red",
@@ -4584,7 +4584,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-floratta-red.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-floratta-red.glb?v=1798408957"
     },
     {
       "id": "br-o-boticario-floratta-simple-love",
@@ -4681,7 +4681,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-floratta-simple-love.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-floratta-simple-love.glb?v=1798408958"
     },
     {
       "id": "br-o-boticario-l-eau-de-lily",
@@ -4784,7 +4784,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-l-eau-de-lily.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-l-eau-de-lily.glb?v=1798408958"
     },
     {
       "id": "br-o-boticario-l-eau-de-lily-soleil",
@@ -4869,7 +4869,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-l-eau-de-lily-soleil.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-l-eau-de-lily-soleil.glb?v=1798408958"
     },
     {
       "id": "br-o-boticario-lily",
@@ -4974,7 +4974,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-lily.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-lily.glb?v=1798408958"
     },
     {
       "id": "br-o-boticario-lily-absolu",
@@ -5045,7 +5045,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-lily-absolu.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-lily-absolu.glb?v=1798408959"
     },
     {
       "id": "br-o-boticario-lily-eau-de-parfum",
@@ -5152,7 +5152,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-lily-eau-de-parfum.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-lily-eau-de-parfum.glb?v=1798408959"
     },
     {
       "id": "br-o-boticario-lily-eau-de-parfum-lumiere",
@@ -5247,7 +5247,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-lily-eau-de-parfum-lumiere.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-lily-eau-de-parfum-lumiere.glb?v=1798408959"
     },
     {
       "id": "br-o-boticario-lily-le-parfum",
@@ -5340,7 +5340,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-lily-le-parfum.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-lily-le-parfum.glb?v=1798408960"
     },
     {
       "id": "br-o-boticario-love-lily",
@@ -5433,7 +5433,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-love-lily.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-love-lily.glb?v=1798408960"
     },
     {
       "id": "br-o-boticario-malbec-absoluto",
@@ -5536,7 +5536,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-absoluto.jpg",
-      "model_url": "/models/br-o-boticario-malbec-absoluto.glb"
+      "model_url": "/models/br-o-boticario-malbec-absoluto.glb?v=1798408960"
     },
     {
       "id": "br-o-boticario-malbec-black",
@@ -5637,7 +5637,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-black.jpg",
-      "model_url": "/models/br-o-boticario-malbec-black.glb"
+      "model_url": "/models/br-o-boticario-malbec-black.glb?v=1798408960"
     },
     {
       "id": "br-o-boticario-malbec-bleu",
@@ -5724,7 +5724,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-bleu.jpg",
-      "model_url": "/models/br-o-boticario-malbec-bleu.glb"
+      "model_url": "/models/br-o-boticario-malbec-bleu.glb?v=1798408961"
     },
     {
       "id": "br-o-boticario-malbec-club-intenso",
@@ -5821,7 +5821,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-club-intenso.jpg",
-      "model_url": "/models/br-o-boticario-malbec-club-intenso.glb"
+      "model_url": "/models/br-o-boticario-malbec-club-intenso.glb?v=1798408961"
     },
     {
       "id": "br-o-boticario-malbec-elegant-2023",
@@ -5908,7 +5908,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-elegant-2023.jpg",
-      "model_url": "/models/br-o-boticario-malbec-elegant-2023.glb"
+      "model_url": "/models/br-o-boticario-malbec-elegant-2023.glb?v=1798408961"
     },
     {
       "id": "br-o-boticario-malbec-flame",
@@ -6011,7 +6011,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-flame.jpg",
-      "model_url": "/models/br-o-boticario-malbec-flame.glb"
+      "model_url": "/models/br-o-boticario-malbec-flame.glb?v=1798408962"
     },
     {
       "id": "br-o-boticario-malbec-gold",
@@ -6092,7 +6092,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-gold.jpg",
-      "model_url": "/models/br-o-boticario-malbec-gold.glb"
+      "model_url": "/models/br-o-boticario-malbec-gold.glb?v=1798408962"
     },
     {
       "id": "br-o-boticario-malbec-magnetic",
@@ -6195,7 +6195,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-magnetic.jpg",
-      "model_url": "/models/br-o-boticario-malbec-magnetic.glb"
+      "model_url": "/models/br-o-boticario-malbec-magnetic.glb?v=1798408962"
     },
     {
       "id": "br-o-boticario-malbec-noir",
@@ -6304,7 +6304,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-noir.jpg",
-      "model_url": "/models/br-o-boticario-malbec-noir.glb"
+      "model_url": "/models/br-o-boticario-malbec-noir.glb?v=1798408963"
     },
     {
       "id": "br-o-boticario-malbec-play",
@@ -6401,7 +6401,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-play.jpg",
-      "model_url": "/models/br-o-boticario-malbec-play.glb"
+      "model_url": "/models/br-o-boticario-malbec-play.glb?v=1798408963"
     },
     {
       "id": "br-o-boticario-malbec-signature",
@@ -6498,7 +6498,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-signature.jpg",
-      "model_url": "/models/br-o-boticario-malbec-signature.glb"
+      "model_url": "/models/br-o-boticario-malbec-signature.glb?v=1798408963"
     },
     {
       "id": "br-o-boticario-malbec-ultra-bleu",
@@ -6587,7 +6587,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-ultra-bleu.jpg",
-      "model_url": "/models/br-o-boticario-malbec-ultra-bleu.glb"
+      "model_url": "/models/br-o-boticario-malbec-ultra-bleu.glb?v=1798408964"
     },
     {
       "id": "br-o-boticario-malbec-vert",
@@ -6674,7 +6674,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-vert.jpg",
-      "model_url": "/models/br-o-boticario-malbec-vert.glb"
+      "model_url": "/models/br-o-boticario-malbec-vert.glb?v=1798408964"
     },
     {
       "id": "br-o-boticario-my-lily",
@@ -6747,7 +6747,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-my-lily.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-my-lily.glb?v=1798408964"
     },
     {
       "id": "br-o-boticario-quasar-2019",
@@ -6832,7 +6832,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-quasar-2019.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-quasar-2019.glb?v=1798408964"
     },
     {
       "id": "br-o-boticario-quasar-brave",
@@ -6929,7 +6929,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-quasar-brave.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-quasar-brave.glb?v=1798408965"
     },
     {
       "id": "br-o-boticario-quasar-drop-xx",
@@ -7006,7 +7006,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-quasar-drop-xx.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-quasar-drop-xx.glb?v=1798408965"
     },
     {
       "id": "br-o-boticario-quasar-drop-xy",
@@ -7087,7 +7087,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-quasar-drop-xy.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-quasar-drop-xy.glb?v=1798408965"
     },
     {
       "id": "br-o-boticario-quasar-evolution",
@@ -7184,7 +7184,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-quasar-evolution.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-quasar-evolution.glb?v=1798408965"
     },
     {
       "id": "br-o-boticario-quasar-graffiti",
@@ -7261,7 +7261,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-quasar-graffiti.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-quasar-graffiti.glb?v=1798408966"
     },
     {
       "id": "br-o-boticario-quasar-ice",
@@ -7358,7 +7358,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-quasar-ice.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-quasar-ice.glb?v=1798408966"
     },
     {
       "id": "br-o-boticario-quasar-next",
@@ -7433,7 +7433,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-quasar-next.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-quasar-next.glb?v=1798408966"
     },
     {
       "id": "br-o-boticario-quasar-next-star-wars-the-mandalorian",
@@ -7520,7 +7520,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-quasar-next-star-wars-the-mandalorian.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-quasar-next-star-wars-the-mandalorian.glb?v=1798408967"
     },
     {
       "id": "br-o-boticario-quasar-next-wakanda-forever",
@@ -7603,7 +7603,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-quasar-next-wakanda-forever.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-quasar-next-wakanda-forever.glb?v=1798408967"
     },
     {
       "id": "br-o-boticario-quasar-rush",
@@ -7702,7 +7702,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-quasar-rush.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-quasar-rush.glb?v=1798408967"
     },
     {
       "id": "br-o-boticario-quasar-surf",
@@ -7793,7 +7793,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-quasar-surf.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-quasar-surf.glb?v=1798408967"
     },
     {
       "id": "br-o-boticario-quasar-vision",
@@ -7898,7 +7898,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-quasar-vision.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-quasar-vision.glb?v=1798408968"
     },
     {
       "id": "br-o-boticario-zaad",
@@ -7991,7 +7991,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-zaad.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-zaad.glb?v=1798408968"
     },
     {
       "id": "br-o-boticario-zaad-arctic",
@@ -8078,7 +8078,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-zaad-arctic.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-zaad-arctic.glb?v=1798408968"
     },
     {
       "id": "br-o-boticario-zaad-expedition",
@@ -8183,7 +8183,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-zaad-expedition.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-zaad-expedition.glb?v=1798408968"
     },
     {
       "id": "br-o-boticario-zaad-go",
@@ -8282,7 +8282,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-zaad-go.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-zaad-go.glb?v=1798408969"
     },
     {
       "id": "br-o-boticario-zaad-mondo",
@@ -8379,7 +8379,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-zaad-mondo.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-zaad-mondo.glb?v=1798408969"
     },
     {
       "id": "br-o-boticario-zaad-santal",
@@ -8468,7 +8468,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-zaad-santal.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-zaad-santal.glb?v=1798408969"
     },
     {
       "id": "br-o-boticario-zaad-vision",
@@ -8563,7 +8563,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-zaad-vision.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-zaad-vision.glb?v=1798408969"
     },
     {
       "id": "br-natura-beijo-de-humor-feminino",
@@ -9103,7 +9103,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-essencial-elixir.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-essencial-elixir.glb?v=1798408970"
     },
     {
       "id": "br-natura-essencial-exclusivo",
@@ -9192,7 +9192,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-essencial-exclusivo.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-essencial-exclusivo.glb?v=1798408970"
     },
     {
       "id": "br-natura-essencial-feminino-2013",
@@ -9303,7 +9303,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-essencial-feminino-2013.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-essencial-feminino-2013.glb?v=1798408970"
     },
     {
       "id": "br-natura-essencial-feminino-ato",
@@ -9404,7 +9404,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-essencial-feminino-ato.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-essencial-feminino-ato.glb?v=1798408970"
     },
     {
       "id": "br-natura-essencial-masculino-2004",
@@ -9497,7 +9497,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-essencial-masculino-2004.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-essencial-masculino-2004.glb?v=1798408970"
     },
     {
       "id": "br-natura-essencial-masculino-ato",
@@ -9592,7 +9592,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-essencial-masculino-ato.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-essencial-masculino-ato.glb?v=1798408971"
     },
     {
       "id": "br-natura-essencial-mirra-feminino",
@@ -9689,7 +9689,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-essencial-mirra-feminino.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-essencial-mirra-feminino.glb?v=1798408971"
     },
     {
       "id": "br-natura-essencial-mirra-masculino",
@@ -9792,7 +9792,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-essencial-mirra-masculino.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-essencial-mirra-masculino.glb?v=1798408971"
     },
     {
       "id": "br-natura-essencial-oud-feminino",
@@ -9883,7 +9883,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-essencial-oud-feminino.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-essencial-oud-feminino.glb?v=1798408971"
     },
     {
       "id": "br-natura-essencial-oud-masculino",
@@ -9976,7 +9976,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-essencial-oud-masculino.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-essencial-oud-masculino.glb?v=1798408972"
     },
     {
       "id": "br-natura-essencial-oud-pimenta-feminino",
@@ -10057,7 +10057,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-essencial-oud-pimenta-feminino.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-essencial-oud-pimenta-feminino.glb?v=1798408972"
     },
     {
       "id": "br-natura-essencial-oud-pimenta-masculino",
@@ -10138,7 +10138,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-essencial-oud-pimenta-masculino.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-essencial-oud-pimenta-masculino.glb?v=1798408972"
     },
     {
       "id": "br-natura-essencial-oud-vanilla",
@@ -10247,7 +10247,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-essencial-oud-vanilla.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-essencial-oud-vanilla.glb?v=1798408972"
     },
     {
       "id": "br-natura-essencial-oud-vanilla-masculino",
@@ -10354,7 +10354,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-essencial-oud-vanilla-masculino.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-essencial-oud-vanilla-masculino.glb?v=1798408972"
     },
     {
       "id": "br-natura-essencial-palo-santo",
@@ -10453,7 +10453,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-essencial-palo-santo.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-essencial-palo-santo.glb?v=1798408973"
     },
     {
       "id": "br-natura-essencial-palo-santo-masculino",
@@ -10540,7 +10540,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-essencial-palo-santo-masculino.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-essencial-palo-santo-masculino.glb?v=1798408973"
     },
     {
       "id": "br-natura-essencial-supreme-man-2019",
@@ -10623,7 +10623,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-essencial-supreme-man-2019.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-essencial-supreme-man-2019.glb?v=1798408973"
     },
     {
       "id": "br-natura-essencial-supreme-woman-2019",
@@ -10708,7 +10708,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-essencial-supreme-woman-2019.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-essencial-supreme-woman-2019.glb?v=1798408973"
     },
     {
       "id": "br-natura-humor-3",
@@ -11804,7 +11804,7 @@
       "price_max_brl": 210,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-kaiak.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-kaiak.glb?v=1798408973"
     },
     {
       "id": "br-natura-kaiak-aero",
@@ -11901,7 +11901,7 @@
       "price_max_brl": 210,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-kaiak-aero.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-kaiak-aero.glb?v=1798408974"
     },
     {
       "id": "br-natura-kaiak-aero-homme",
@@ -11986,7 +11986,7 @@
       "price_max_brl": 210,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-kaiak-aero-homme.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-kaiak-aero-homme.glb?v=1798408974"
     },
     {
       "id": "br-natura-kaiak-aventura",
@@ -12081,7 +12081,7 @@
       "price_max_brl": 210,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-kaiak-aventura.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-kaiak-aventura.glb?v=1798408974"
     },
     {
       "id": "br-natura-kaiak-feminino",
@@ -12180,7 +12180,7 @@
       "price_max_brl": 210,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-kaiak-feminino.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-kaiak-feminino.glb?v=1798408974"
     },
     {
       "id": "br-natura-kaiak-k",
@@ -12269,7 +12269,7 @@
       "price_max_brl": 210,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-kaiak-k.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-kaiak-k.glb?v=1798408975"
     },
     {
       "id": "br-natura-kaiak-o2-masculino",
@@ -12370,7 +12370,7 @@
       "price_max_brl": 210,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-kaiak-o2-masculino.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-kaiak-o2-masculino.glb?v=1798408975"
     },
     {
       "id": "br-natura-kaiak-oceano",
@@ -12439,7 +12439,7 @@
       "price_max_brl": 210,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-kaiak-oceano.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-kaiak-oceano.glb?v=1798408975"
     },
     {
       "id": "br-natura-kaiak-oceano-feminino",
@@ -12526,7 +12526,7 @@
       "price_max_brl": 210,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-kaiak-oceano-feminino.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-kaiak-oceano-feminino.glb?v=1798408976"
     },
     {
       "id": "br-natura-kaiak-ultra",
@@ -12603,7 +12603,7 @@
       "price_max_brl": 210,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-kaiak-ultra.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-kaiak-ultra.glb?v=1798408976"
     },
     {
       "id": "br-natura-kaiak-ultra-masculino",
@@ -12686,7 +12686,7 @@
       "price_max_brl": 210,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-kaiak-ultra-masculino.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-kaiak-ultra-masculino.glb?v=1798408976"
     },
     {
       "id": "br-natura-kaiak-urbe",
@@ -12781,7 +12781,7 @@
       "price_max_brl": 210,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-kaiak-urbe.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-kaiak-urbe.glb?v=1798408976"
     },
     {
       "id": "br-natura-kaiak-vital-feminino",
@@ -13038,7 +13038,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-luna.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-luna.glb?v=1798408977"
     },
     {
       "id": "br-natura-luna-absoluta",
@@ -13123,7 +13123,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-luna-absoluta.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-luna-absoluta.glb?v=1798408977"
     },
     {
       "id": "br-natura-luna-confiante",
@@ -13218,7 +13218,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-luna-confiante.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-luna-confiante.glb?v=1798408977"
     },
     {
       "id": "br-natura-luna-coragem",
@@ -13293,7 +13293,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-luna-coragem.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-luna-coragem.glb?v=1798408977"
     },
     {
       "id": "br-natura-luna-fascinante",
@@ -13366,7 +13366,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-luna-fascinante.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-luna-fascinante.glb?v=1798408978"
     },
     {
       "id": "br-natura-luna-intenso",
@@ -13461,7 +13461,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-luna-intenso.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-luna-intenso.glb?v=1798408978"
     },
     {
       "id": "br-natura-luna-radiante",
