@@ -7,7 +7,7 @@
     "total_clean": 2344,
     "total_brazilian": 866,
     "total_with_images": 1650,
-    "total_with_3d_models": 0
+    "total_with_3d_models": 5
   },
   "perfumes": [
     {
@@ -5637,7 +5637,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-black.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-malbec-black.glb"
     },
     {
       "id": "br-o-boticario-malbec-bleu",
@@ -5724,7 +5724,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-bleu.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-malbec-bleu.glb"
     },
     {
       "id": "br-o-boticario-malbec-club-intenso",
@@ -5821,7 +5821,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-club-intenso.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-malbec-club-intenso.glb"
     },
     {
       "id": "br-o-boticario-malbec-elegant-2023",
@@ -9103,7 +9103,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-essencial-elixir.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-essencial-elixir.glb"
     },
     {
       "id": "br-natura-essencial-exclusivo",
@@ -9192,7 +9192,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-essencial-exclusivo.jpg",
-      "model_url": null
+      "model_url": "/models/br-natura-essencial-exclusivo.glb"
     },
     {
       "id": "br-natura-essencial-feminino-2013",
