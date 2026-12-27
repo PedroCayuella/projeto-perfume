@@ -36,7 +36,14 @@ Este documento organiza o desenvolvimento em **fases incrementais**. A regra do 
   - Cor do líquido baseada na família olfativa
   - Rótulo dinâmico em alta resolução com nome, marca, família e concentração
   - 3 silhuetas de frasco (retangular, cilíndrico e arredondado) + canudo interno + válvula metálica
-- [ ] Permitir alternar entre **Modelo 3D** e **Foto real** (quando adicionarmos fotos ao catálogo)
+- [x] Permitir alternar entre **Modelo 3D** e **Escultura 3D** (com 1.650 fotos reais baixadas e DNA visual extraído)
+
+## Fase 3.5 — Modelagem 3D PBR Real no Blender 5.3 (`blender/` + `docs/MATERIAIS_3D.md`) *(Concluída)*
+- [x] Pesquisa visual em `data/images/` e referências oficiais/fóruns de perfumaria para mapear materiais reais de cada linha (`docs/MATERIAIS_3D.md`)
+- [x] Criação de **16 Frascos-Mestre PBR v3** no Blender 5.3 (`blender/gerar_colecao_pbr_v3.py`), substituindo vidro genérico por materiais reais:
+  - Ouro espelhado (`1 Million`), cápsula metálica (`212 VIP`), laca opaca acetinada (`Egeo`), scarpin laqueado com salto agulha dourado (`Good Girl`), vidro jateado/fosco (`Luna`), cristal com pêra vintage (`Lily`), cristal com tampa cromada recartilhada (`Zaad`), cristal cobalto (`Quasar`), cristal + tampa fosca (`Essencial`), vidro + polímero esportivo (`Kaiak`), disco + acrílico translúcido (`Floratta`), metal facetado (`Eudora`), vidro noturno (`Sauvage`), cristal lapidado (`Malbec`), laca brilhante (`Humor`) e cristal PBR arquitetônico (`Luxo`)
+- [x] Exportação automatizada de todos os **2.344 modelos `.glb`** com peças animadas (`Tampa_Frasco` e `Valvula_Borrifador`) e cache-busting (`?v=<mtime>`)
+- [x] Exibição do selo de acabamento PBR real diretamente no Estúdio 3D (`PerfumeBottle3D.tsx`)
 
 ## Fase 4 — Grafo de Conexões + Prateleira Pessoal + Recomendações *(Em andamento)*
 - [ ] Visualização interativa de **grafo de conexões** ("mapa de laços" visual em rede entre perfumes)

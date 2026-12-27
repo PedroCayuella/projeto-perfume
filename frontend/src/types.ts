@@ -42,6 +42,7 @@ export interface Perfume {
   url: string;
   image_url?: string | null;
   model_url?: string | null;
+  model_style?: string | null;
   model_fidelity?: number | null;
   price_avg_brl?: number;
   price_min_brl?: number;

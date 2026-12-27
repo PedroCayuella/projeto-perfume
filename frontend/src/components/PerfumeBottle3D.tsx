@@ -23,6 +23,25 @@ import { SprayMist } from './SprayMist';
 
 type StudioMood = 'studio' | 'golden' | 'night';
 
+const MODEL_STYLE_LABEL: Record<string, string> = {
+  malbec: 'Cristal Lapidado',
+  egeo: 'Laca Opaca',
+  one_million: 'Barra de Ouro',
+  '212': 'Cápsula Metálica',
+  good_girl: 'Scarpin Laqueado',
+  lily: 'Cristal & Pêra',
+  luna: 'Vidro Jateado',
+  humor: 'Laca Brilhante',
+  zaad: 'Cristal & Cromo',
+  quasar: 'Vidro Cobalto',
+  essencial: 'Cristal & Fosco',
+  kaiak: 'Vidro & Polímero',
+  floratta: 'Disco & Acrílico',
+  eudora: 'Metal Facetado',
+  sauvage: 'Vidro Noturno',
+  luxo: 'Cristal PBR',
+};
+
 const ARCHETYPE_LABEL: Record<string, string> = {
   malbec: 'Silhueta Malbec',
   kaiak: 'Silhueta Esportiva',
@@ -368,9 +387,11 @@ export function PerfumeBottle3D({ perfume, autoRotate }: PerfumeBottle3DProps) {
               }`}
             >
               {perfume.model_url
-                ? perfume.model_fidelity
-                  ? `✦ 3D Blender • ${Math.round(perfume.model_fidelity)}% fiel`
-                  : '✦ Modelo 3D Real'
+                ? perfume.model_style && MODEL_STYLE_LABEL[perfume.model_style]
+                  ? `✦ 3D Blender • ${MODEL_STYLE_LABEL[perfume.model_style]}`
+                  : perfume.model_fidelity
+                    ? `✦ 3D Blender • ${Math.round(perfume.model_fidelity)}% fiel`
+                    : '✦ Modelo 3D Real'
                 : '3D da Foto Real'}
             </button>
             <button
