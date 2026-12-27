@@ -7,7 +7,7 @@
     "total_clean": 2344,
     "total_brazilian": 866,
     "total_with_images": 1650,
-    "total_with_3d_models": 5
+    "total_with_3d_models": 13
   },
   "perfumes": [
     {
@@ -5536,7 +5536,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-absoluto.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-malbec-absoluto.glb"
     },
     {
       "id": "br-o-boticario-malbec-black",
@@ -5908,7 +5908,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-elegant-2023.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-malbec-elegant-2023.glb"
     },
     {
       "id": "br-o-boticario-malbec-flame",
@@ -6011,7 +6011,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-flame.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-malbec-flame.glb"
     },
     {
       "id": "br-o-boticario-malbec-gold",
@@ -6092,7 +6092,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-gold.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-malbec-gold.glb"
     },
     {
       "id": "br-o-boticario-malbec-magnetic",
@@ -6195,7 +6195,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-magnetic.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-malbec-magnetic.glb"
     },
     {
       "id": "br-o-boticario-malbec-noir",
@@ -6304,7 +6304,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-noir.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-malbec-noir.glb"
     },
     {
       "id": "br-o-boticario-malbec-play",
@@ -6401,7 +6401,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-play.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-malbec-play.glb"
     },
     {
       "id": "br-o-boticario-malbec-signature",
@@ -6498,7 +6498,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-signature.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-malbec-signature.glb"
     },
     {
       "id": "br-o-boticario-malbec-ultra-bleu",
@@ -6587,7 +6587,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-ultra-bleu.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-malbec-ultra-bleu.glb"
     },
     {
       "id": "br-o-boticario-malbec-vert",
@@ -6674,7 +6674,7 @@
       "price_max_brl": 230,
       "price_tier": "Nacional",
       "image_url": "/images/br-o-boticario-malbec-vert.jpg",
-      "model_url": null
+      "model_url": "/models/br-o-boticario-malbec-vert.glb"
     },
     {
       "id": "br-o-boticario-my-lily",
@@ -9103,7 +9103,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-essencial-elixir.jpg",
-      "model_url": "/models/br-natura-essencial-elixir.glb"
+      "model_url": null
     },
     {
       "id": "br-natura-essencial-exclusivo",
@@ -9192,7 +9192,7 @@
       "price_max_brl": 290,
       "price_tier": "Nacional",
       "image_url": "/images/br-natura-essencial-exclusivo.jpg",
-      "model_url": "/models/br-natura-essencial-exclusivo.glb"
+      "model_url": null
     },
     {
       "id": "br-natura-essencial-feminino-2013",

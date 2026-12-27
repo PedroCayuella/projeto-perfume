@@ -8,9 +8,9 @@ interface GlbBottleModelProps {
 }
 
 /**
- * Carrega um modelo 3D real (.glb) gerado pelo Hunyuan3D-2mini,
- * ajusta a escala para respirar perfeitamente sobre o pedestal,
- * suaviza artefatos de UV nas laterais e ativa reflexos PBR de vidro!
+ * Carrega modelos 3D profissionais (.glb) exportados do Blender,
+ * preservando materiais PBR reais (vidro com refração, metal, fosco e letras em relevo 3D),
+ * enquadrando automaticamente sobre o pedestal do estúdio.
  */
 export function GlbBottleModel({ modelUrl, onTriggerSpray }: GlbBottleModelProps) {
   const { scene } = useGLTF(modelUrl);
@@ -24,12 +24,10 @@ export function GlbBottleModel({ modelUrl, onTriggerSpray }: GlbBottleModelProps
     box.getCenter(center);
 
     const maxDim = Math.max(size.x, size.y, size.z) || 1;
-    // Altura elegante que deixa o frasco inteiro centralizado entre os botões e o pedestal
-    const targetHeight = 2.42;
+    const targetHeight = 2.48;
     const scale = targetHeight / (size.y || maxDim);
 
     clone.scale.setScalar(scale);
-    // Apoia a base exatamente na superfície do pedestal (y = -1.65 em coordenadas do palco, grupo em -0.38 -> local -1.24)
     clone.position.set(
       -center.x * scale,
       -box.min.y * scale - 1.24,
@@ -41,31 +39,9 @@ export function GlbBottleModel({ modelUrl, onTriggerSpray }: GlbBottleModelProps
         const mesh = child as THREE.Mesh;
         mesh.castShadow = true;
         mesh.receiveShadow = true;
-
-        // Suaviza listras horizontais nas laterais puxando UVs rasantes para a borda interna limpa
-        const geom = mesh.geometry;
-        const pos = geom.attributes.position;
-        const norm = geom.attributes.normal;
-        const uv = geom.attributes.uv;
-        if (pos && norm && uv) {
-          const newUv = uv.clone();
-          for (let i = 0; i < pos.count; i++) {
-            const nx = Math.abs(norm.getX(i));
-            const nz = Math.abs(norm.getZ(i));
-            // Se a face aponta muito para o lado (normal X >> Z), usa uma faixa limpa perto da borda do corpo
-            if (nx > nz * 1.45) {
-              const uVal = newUv.getX(i);
-              newUv.setX(i, uVal < 0.5 ? 0.14 : 0.86);
-            }
-          }
-          geom.setAttribute('uv', newUv);
-        }
-
-        if (mesh.material) {
+        if (mesh.material && 'envMapIntensity' in mesh.material) {
           const mat = (mesh.material as THREE.MeshStandardMaterial).clone();
-          mat.roughness = 0.16;
-          mat.metalness = 0.14;
-          mat.envMapIntensity = 1.35;
+          mat.envMapIntensity = 1.45;
           mesh.material = mat;
         }
       }
