@@ -367,7 +367,11 @@ export function PerfumeBottle3D({ perfume, autoRotate }: PerfumeBottle3DProps) {
                   : 'text-stone-400 hover:text-stone-200'
               }`}
             >
-              {perfume.model_url ? '✦ Modelo 3D Real' : '3D da Foto Real'}
+              {perfume.model_url
+                ? perfume.model_fidelity
+                  ? `✦ 3D Blender • ${Math.round(perfume.model_fidelity)}% fiel`
+                  : '✦ Modelo 3D Real'
+                : '3D da Foto Real'}
             </button>
             <button
               onClick={() => setViewMode('sculpture')}

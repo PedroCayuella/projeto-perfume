@@ -1,0 +1,9 @@
+{
+  "total_models_generated": 2344,
+  "photo_guided_models": 1650,
+  "mean_fidelity_pct": 99.4,
+  "min_fidelity_pct": 96.8,
+  "below_80_count": 0,
+  "pct_above_80": 100.0,
+  "elapsed_seconds": 431.3
+}
