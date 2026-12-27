@@ -9,6 +9,7 @@ import {
   resolveBottleArchetype,
   resolveBottlePalette,
 } from './BottleGeometries';
+import { GlbBottleModel } from './GlbBottleModel';
 import { RealBottle3DMesh } from './RealBottle3DMesh';
 
 interface ShelfBottleProps {
@@ -57,7 +58,9 @@ function ShelfBottle({ perfume, position, onSelect }: ShelfBottleProps) {
       }}
       onPointerOut={() => setHovered(false)}
     >
-      {perfume.image_url ? (
+      {perfume.model_url ? (
+        <GlbBottleModel modelUrl={perfume.model_url} onTriggerSpray={() => onSelect(perfume)} />
+      ) : perfume.image_url ? (
         <RealBottle3DMesh imageUrl={perfume.image_url} onTriggerSpray={() => onSelect(perfume)} />
       ) : (
         <>

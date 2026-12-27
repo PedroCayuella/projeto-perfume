@@ -15,7 +15,9 @@ from app.similarity import PerfumeEngine
 DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
 DATA_PATH = DATA_DIR / "processed" / "perfumes_clean.json"
 IMAGES_DIR = DATA_DIR / "images"
+MODELS_DIR = DATA_DIR / "models"
 IMAGES_DIR.mkdir(parents=True, exist_ok=True)
+MODELS_DIR.mkdir(parents=True, exist_ok=True)
 
 app = FastAPI(
     title="Projeto Perfume API",
@@ -32,6 +34,7 @@ app.add_middleware(
 )
 
 app.mount("/images", StaticFiles(directory=str(IMAGES_DIR)), name="images")
+app.mount("/models", StaticFiles(directory=str(MODELS_DIR)), name="models")
 
 engine = PerfumeEngine(DATA_PATH)
 

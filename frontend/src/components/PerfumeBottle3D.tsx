@@ -17,6 +17,7 @@ import {
   resolveBottleArchetype,
   resolveBottlePalette,
 } from './BottleGeometries';
+import { GlbBottleModel } from './GlbBottleModel';
 import { RealBottle3DMesh } from './RealBottle3DMesh';
 import { SprayMist } from './SprayMist';
 
@@ -208,7 +209,9 @@ function BottleStage({
     <group>
       <Float speed={1.1} rotationIntensity={0.03} floatIntensity={0.12}>
         <group ref={groupRef} position={[0, -0.38, 0]}>
-          {viewMode === 'photo' && perfume.image_url ? (
+          {viewMode === 'photo' && perfume.model_url ? (
+            <GlbBottleModel modelUrl={perfume.model_url} onTriggerSpray={onTriggerSpray} />
+          ) : viewMode === 'photo' && perfume.image_url ? (
             <RealBottle3DMesh imageUrl={perfume.image_url} onTriggerSpray={onTriggerSpray} />
           ) : (
             <>
@@ -347,9 +350,9 @@ export function PerfumeBottle3D({ perfume, autoRotate }: PerfumeBottle3DProps) {
         </p>
       </div>
 
-      {/* Controles superiores: Foto Real vs Escultura 3D + seletor de iluminação */}
+      {/* Controles superiores: Modelo 3D Real (.glb) / Foto Real vs Escultura 3D */}
       <div className="absolute inset-x-4 top-3.5 z-10 flex flex-wrap items-center justify-between gap-2">
-        {perfume.image_url ? (
+        {perfume.model_url || perfume.image_url ? (
           <div className="flex items-center gap-1 rounded-full border border-white/10 bg-black/65 p-0.5 backdrop-blur-md">
             <button
               onClick={() => setViewMode('photo')}
@@ -359,7 +362,7 @@ export function PerfumeBottle3D({ perfume, autoRotate }: PerfumeBottle3DProps) {
                   : 'text-stone-400 hover:text-stone-200'
               }`}
             >
-              3D da Foto Real
+              {perfume.model_url ? '✦ Modelo 3D Real' : '3D da Foto Real'}
             </button>
             <button
               onClick={() => setViewMode('sculpture')}

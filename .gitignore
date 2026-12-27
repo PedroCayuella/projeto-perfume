@@ -19,6 +19,7 @@ data/raw/*.csv
 data/raw/*.parquet
 data/raw/*.zip
 data/images/
+data/models/*.glb
 
 # Ambiente / Segredos
 .env
