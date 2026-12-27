@@ -17,7 +17,7 @@ import {
   resolveBottleArchetype,
   resolveBottlePalette,
 } from './BottleGeometries';
-import { RealBottlePhoto3D } from './RealBottlePhoto3D';
+import { RealBottle3DMesh } from './RealBottle3DMesh';
 import { SprayMist } from './SprayMist';
 
 type StudioMood = 'studio' | 'golden' | 'night';
@@ -174,17 +174,13 @@ function BottleStage({
     if (groupRef.current) {
       if (alignTimer.current > 0) {
         alignTimer.current = Math.max(0, alignTimer.current - delta);
-        // No modo Escultura 3D alinha em perfil 3/4 (+0.95 rad); no modo Foto Real mantém frente-diagonal (+0.22 rad)
-        const targetRot = viewMode === 'photo' ? 0.22 : 0.95;
+        // Alinha em perfil 3/4 (+0.95 rad) para o jato cruzar claramente à direita da tela!
+        const targetRot = 0.95;
         const currentY = groupRef.current.rotation.y % (Math.PI * 2);
         groupRef.current.rotation.y = THREE.MathUtils.lerp(currentY, targetRot, delta * 8);
       } else if (autoRotate) {
-        if (viewMode === 'photo') {
-          // Balanço suave de vitrine (sem virar de costas a foto 2D)
-          groupRef.current.rotation.y = Math.sin(performance.now() * 0.0007) * 0.34;
-        } else {
-          groupRef.current.rotation.y += delta * 0.34;
-        }
+        // Agora o modelo gerado da foto é 3D sólido completo — gira 360° perfeitamente!
+        groupRef.current.rotation.y += delta * 0.34;
       }
     }
 
@@ -213,7 +209,7 @@ function BottleStage({
       <Float speed={1.1} rotationIntensity={0.03} floatIntensity={0.12}>
         <group ref={groupRef} position={[0, -0.38, 0]}>
           {viewMode === 'photo' && perfume.image_url ? (
-            <RealBottlePhoto3D imageUrl={perfume.image_url} onTriggerSpray={onTriggerSpray} />
+            <RealBottle3DMesh imageUrl={perfume.image_url} onTriggerSpray={onTriggerSpray} />
           ) : (
             <>
               {/* Corpo fiel ao arquétipo do perfume */}
@@ -363,7 +359,7 @@ export function PerfumeBottle3D({ perfume, autoRotate }: PerfumeBottle3DProps) {
                   : 'text-stone-400 hover:text-stone-200'
               }`}
             >
-              Foto Real 3D
+              3D da Foto Real
             </button>
             <button
               onClick={() => setViewMode('sculpture')}

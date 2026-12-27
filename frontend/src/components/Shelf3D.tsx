@@ -9,6 +9,7 @@ import {
   resolveBottleArchetype,
   resolveBottlePalette,
 } from './BottleGeometries';
+import { RealBottle3DMesh } from './RealBottle3DMesh';
 
 interface ShelfBottleProps {
   perfume: Perfume;
@@ -56,22 +57,28 @@ function ShelfBottle({ perfume, position, onSelect }: ShelfBottleProps) {
       }}
       onPointerOut={() => setHovered(false)}
     >
-      <BottleBody
-        archetype={archetype}
-        glassTint={palette.glassTint}
-        liquid={palette.liquid}
-        metal={palette.metal}
-        labelTexture={labelTex}
-      />
+      {perfume.image_url ? (
+        <RealBottle3DMesh imageUrl={perfume.image_url} onTriggerSpray={() => onSelect(perfume)} />
+      ) : (
+        <>
+          <BottleBody
+            archetype={archetype}
+            glassTint={palette.glassTint}
+            liquid={palette.liquid}
+            metal={palette.metal}
+            labelTexture={labelTex}
+          />
 
-      {/* Colarinho + Tampa fiel */}
-      <mesh position={[0, 1.42, 0]} castShadow>
-        <cylinderGeometry args={[0.3, 0.31, 0.24, 24]} />
-        <meshStandardMaterial color={palette.metal} metalness={0.92} roughness={0.2} />
-      </mesh>
-      <group position={[0, 1.88, 0]}>
-        <BottleCap archetype={archetype} metal={palette.metal} capColor={palette.capColor} />
-      </group>
+          {/* Colarinho + Tampa fiel */}
+          <mesh position={[0, 1.42, 0]} castShadow>
+            <cylinderGeometry args={[0.3, 0.31, 0.24, 24]} />
+            <meshStandardMaterial color={palette.metal} metalness={0.92} roughness={0.2} />
+          </mesh>
+          <group position={[0, 1.88, 0]}>
+            <BottleCap archetype={archetype} metal={palette.metal} capColor={palette.capColor} />
+          </group>
+        </>
+      )}
 
       {hovered && (
         <Html position={[0, 2.7, 0]} center distanceFactor={8}>
