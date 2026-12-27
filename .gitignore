@@ -20,6 +20,7 @@ data/raw/*.parquet
 data/raw/*.zip
 data/images/
 data/models/*.glb
+blender/*.blend1
 
 # Ambiente / Segredos
 .env

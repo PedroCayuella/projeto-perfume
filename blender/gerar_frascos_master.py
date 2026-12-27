@@ -405,20 +405,127 @@ def build_luxo(perfume: dict) -> None:
     create_text_3d("Texto_Conc", perfume.get("concentration_short", "EDP"), 0.048, 0.004, (0.0, -0.348, 0.82), (math.radians(90), 0, 0), m_gold, 1.2)
 
 
+# ==============================================================================
+# 6. MESTRE CILÍNDRICO APOTECÁRIO (Egeo, Humor, Biografia, Kriska, Byredo, Le Labo)
+# ==============================================================================
+def build_cilindrico(perfume: dict) -> None:
+    clear_scene()
+    liq_c = hex_to_rgba(perfume["visual"]["liquid"], 0.92)
+    metal_c = hex_to_rgba(perfume["visual"]["metal"], 1.0)
+    m_glass = make_mat("Vidro_Cilindrico", (0.97, 0.97, 0.98, 1), 0.0, 0.03, 0.94, 1.52, 1.0, 0.02)
+    m_liq = make_mat("Liquido_Cilindrico", liq_c, 0.0, 0.07, 0.55, 1.36)
+    m_metal = make_mat("Metal_Cilindrico", metal_c, 0.95, 0.14, coat=0.5)
+    m_cap = make_mat("Tampa_Cilindrica", (0.03, 0.03, 0.035, 1), 0.25, 0.30, coat=0.35)
+    m_label = make_mat("Rotulo_Papel", (0.95, 0.93, 0.88, 1), 0.0, 0.72)
+    m_ink = make_mat("Tinta_Escura", (0.05, 0.045, 0.04, 1), 0.12, 0.25)
+    m_tube = make_mat("Canudo", (0.96, 0.96, 0.98, 1), 0.0, 0.14, 0.85, 1.45)
+
+    create_cyl("Base_Cristal", 0.54, 0.56, 0.24, 0.12, 64, 0.03, mat=m_glass)
+    create_cyl("Corpo_Vidro", 0.56, 0.56, 1.48, 0.96, 64, 0.05, mat=m_glass)
+    create_cyl("Ombro_Vidro", 0.56, 0.24, 0.24, 1.78, 64, 0.04, mat=m_glass)
+    create_cyl("Liquido_Interno", 0.48, 0.48, 1.26, 0.92, 48, 0.02, mat=m_liq)
+    create_cyl("Canudo_Borrifador", 0.018, 0.018, 1.56, 1.02, 20, 0.0, mat=m_tube)
+
+    # Faixa de rótulo frontal elegante
+    lbl = create_prism("Rotulo_Frontal", 0.72, 0.02, 0.72, 0.02, 0.58, 1.36, 0.004, 2, m_label)
+    lbl.location.y = -0.565
+
+    add_atomizer_valve(1.88, m_metal)
+    create_cyl("Tampa_Frasco", 0.27, 0.27, 0.48, 2.16, 64, 0.025, mat=m_cap)
+
+    create_text_3d("Texto_Casa", perfume["house"].upper()[:16], 0.052, 0.004, (0.0, -0.578, 1.18), (math.radians(90), 0, 0), m_ink, 1.15)
+    create_text_3d("Texto_Nome", perfume["name"].upper()[:14], 0.088, 0.006, (0.0, -0.578, 0.96), (math.radians(90), 0, 0), m_ink, 1.05)
+
+
+# ==============================================================================
+# 7. MESTRE CLÁSSICO FRANCÊS (Shalimar, Guerlain, Granado, Phebo, Avatim)
+# ==============================================================================
+def build_classico(perfume: dict) -> None:
+    clear_scene()
+    liq_c = hex_to_rgba(perfume["visual"]["liquid"], 0.9)
+    m_glass = make_mat("Vidro_Classico", (0.99, 0.97, 0.93, 1), 0.0, 0.03, 0.94, 1.54, 1.0, 0.02)
+    m_liq = make_mat("Liquido_Classico", liq_c, 0.0, 0.06, 0.55, 1.36)
+    m_gold = make_mat("Ouro_Classico", (0.85, 0.68, 0.30, 1), 0.97, 0.12, coat=0.6)
+    m_cap = make_mat("Tampa_Cristal", (0.12, 0.24, 0.48, 1), 0.05, 0.06, 0.72, 1.52, 1.0)
+    m_tube = make_mat("Canudo", (0.98, 0.97, 0.95, 1), 0.0, 0.14, 0.85, 1.45)
+
+    # Pedestal + corpo acinturado clássico
+    create_cyl("Base_Cristal", 0.50, 0.34, 0.28, 0.14, 48, 0.025, scale=(1.1, 0.72, 1.0), mat=m_glass)
+    create_cyl("Corpo_Vidro", 0.38, 0.66, 0.78, 0.66, 48, 0.05, scale=(1.1, 0.72, 1.0), mat=m_glass)
+    create_cyl("Corpo_Superior", 0.66, 0.32, 0.68, 1.38, 48, 0.05, scale=(1.1, 0.72, 1.0), mat=m_glass)
+    create_cyl("Liquido_Interno", 0.52, 0.48, 0.96, 0.94, 40, 0.02, scale=(1.08, 0.70, 1.0), mat=m_liq)
+    create_cyl("Canudo_Borrifador", 0.018, 0.018, 1.45, 0.98, 20, 0.0, mat=m_tube)
+
+    add_atomizer_valve(1.70, m_gold)
+    # Tampa em leque de cristal azulado removível!
+    create_cyl("Tampa_Frasco", 0.22, 0.44, 0.50, 2.02, 32, 0.025, scale=(1.25, 0.42, 1.0), mat=m_cap)
+
+    create_text_3d("Texto_Nome", perfume["name"][:14], 0.10, 0.007, (0.0, -0.47, 1.04), (math.radians(90), 0, 0), m_gold, 1.06)
+    create_text_3d("Texto_Casa", perfume["house"].upper()[:16], 0.055, 0.005, (0.0, -0.46, 0.82), (math.radians(90), 0, 0), m_gold, 1.15)
+
+
+# ==============================================================================
+# 8. MESTRE NOTURNO / MONOLITO (Sauvage, Bleu, Empire, Oud, Couro/Noite)
+# ==============================================================================
+def build_noturno(perfume: dict) -> None:
+    clear_scene()
+    liq_c = hex_to_rgba(perfume["visual"]["liquid"], 0.65)
+    m_glass = make_mat("Vidro_Obsidian", (0.04, 0.045, 0.06, 1), 0.05, 0.03, 0.45, 1.54, 1.0, 0.02)
+    m_liq = make_mat("Liquido_Noturno", liq_c, 0.0, 0.08, 0.45, 1.36)
+    m_metal = make_mat("Metal_Champagne", (0.84, 0.70, 0.42, 1), 0.97, 0.13, coat=0.6)
+    m_cap = make_mat("Tampa_Monolito", (0.02, 0.02, 0.025, 1), 0.40, 0.18, coat=0.55)
+    m_tube = make_mat("Canudo", (0.85, 0.85, 0.90, 1), 0.0, 0.14, 0.75, 1.45)
+
+    create_prism("Base_Cristal", 1.28, 0.62, 1.28, 0.62, 0.0, 0.28, 0.025, 4, m_glass)
+    create_prism("Corpo_Vidro", 1.28, 0.62, 1.28, 0.62, 0.24, 1.84, 0.035, 5, m_glass)
+    create_prism("Liquido_Interno", 1.08, 0.46, 1.08, 0.46, 0.30, 1.62, 0.02, 3, m_liq)
+    create_cyl("Canudo_Borrifador", 0.018, 0.018, 1.56, 1.10, 20, 0.0, mat=m_tube)
+
+    # Filete metálico vertical de luxo na lateral direita
+    strip = create_prism("Filete_Metal", 0.045, 0.64, 0.045, 0.64, 0.18, 1.82, 0.008, 2, m_metal)
+    strip.location.x = 0.56
+
+    add_atomizer_valve(1.84, m_metal)
+    create_prism("Tampa_Frasco", 0.52, 0.50, 0.52, 0.50, 1.90, 2.42, 0.02, 4, m_cap)
+
+    create_text_3d("Texto_Casa", perfume["house"].upper()[:16], 0.058, 0.005, (-0.06, -0.318, 1.32), (math.radians(90), 0, 0), m_metal, 1.18)
+    create_text_3d("Texto_Nome", perfume["name"].upper()[:14], 0.10, 0.007, (-0.06, -0.318, 1.04), (math.radians(90), 0, 0), m_metal, 1.08)
+
+
 def classify_master(perfume: dict) -> str | None:
     name = perfume["name"].lower()
     house = perfume["house"].lower()
+    fam = (perfume.get("family") or "").lower()
+    times = [t.lower() for t in perfume.get("times_of_day", [])]
+
     if "malbec" in name:
         return "malbec"
-    if any(k in name for k in ("essencial", "zaad", "homem")):
+    if any(k in name for k in ("essencial", "zaad", "homem", "coffee", "connection", "arbo")):
         return "essencial"
-    if any(k in name for k in ("kaiak", "quasar", "uomini")):
+    if any(k in name for k in ("kaiak", "quasar", "uomini", "biografia", "portiolli")):
         return "kaiak"
-    if any(k in name for k in ("floratta", "lily", "luna", "elysée", "elysee", "glamour")) or "eudora" in house:
+    if any(k in name for k in ("floratta", "lily", "luna", "elysée", "elysee", "glamour", "ilía", "ilia")) or "eudora" in house:
         return "floratta"
-    # Top 25 importados mais populares ganham o Frasco-Mestre Alta Costura
+    if any(k in name for k in ("egeo", "humor", "kriska", "nativa spa")) or any(
+        h in house for h in ("byredo", "le labo", "diptyque", "jo malone")
+    ):
+        return "cilindrico"
+    if any(k in name for k in ("shalimar", "jicky", "insolence", "mitsouko")) or any(
+        h in house for h in ("guerlain", "granado", "phebo", "avatim")
+    ):
+        return "classico"
+    if any(k in name for k in ("empire", "noir", "oud", "intense", "black", "sauvage", "bleu", "nuit")) or "leather" in fam or "night" in times:
+        return "noturno"
+
+    # Outros brasileiros populares (O Boticário, Natura, Jequiti, Hinode)
+    if perfume.get("is_brazilian"):
+        if perfume.get("gender_pt") == "Feminino":
+            return "floratta"
+        return "essencial"
+
+    # Top 120 importados mais populares
     rank = perfume.get("popularity_rank")
-    if not perfume.get("is_brazilian") and rank is not None and rank <= 35:
+    if rank is not None and rank <= 120:
         return "luxo"
     return None
 
@@ -429,6 +536,9 @@ BUILDERS = {
     "kaiak": (build_kaiak, "kaiak_master.blend"),
     "floratta": (build_floratta, "floratta_master.blend"),
     "luxo": (build_luxo, "luxo_master.blend"),
+    "cilindrico": (build_cilindrico, "cilindrico_master.blend"),
+    "classico": (build_classico, "classico_master.blend"),
+    "noturno": (build_noturno, "noturno_master.blend"),
 }
 
 
@@ -440,12 +550,23 @@ def main() -> None:
     saved_blends: set[str] = set()
     counts: dict[str, int] = {k: 0 for k in BUILDERS}
 
+    # Limite generoso por família (cobre ~450 perfumes em ~60 segundos!)
+    max_per_family = {
+        "malbec": 50,
+        "essencial": 75,
+        "kaiak": 60,
+        "floratta": 80,
+        "cilindrico": 60,
+        "classico": 40,
+        "noturno": 60,
+        "luxo": 80,
+    }
+
     for p in payload["perfumes"]:
         master = classify_master(p)
         if not master:
             continue
-        # Limita cada família não-Malbec a 25 para manter geração super rápida (~20s total)
-        if master != "malbec" and counts[master] >= 25:
+        if counts[master] >= max_per_family[master]:
             continue
 
         builder_fn, blend_name = BUILDERS[master]
